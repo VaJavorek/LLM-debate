@@ -5,15 +5,18 @@ the saved responses. No automatic judging or content scoring.
 
 ## Setup
 
-Use Python 3.12. From this folder in PowerShell:
+From this folder in a Conda-enabled PowerShell terminal:
 
 ```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\Activate.ps1
+conda env create -f environment.yml
+conda activate paperplanes
+python -m pip check
+python -m pytest -q
 ```
 
-If activation is unavailable, replace `python` below with `.\.venv\Scripts\python.exe`.
+The environment uses Python 3.12.7 and the exact pins in `requirements.txt`.
+If activation is unavailable, use `conda run -n paperplanes python` in place of
+`python` below. Do not substitute unavailable dependency pins silently.
 For paid runs, copy `.env.example` to `.env` and enter your OpenRouter key there,
 or set `OPENROUTER_API_KEY` in your environment. An environment value takes
 precedence over `.env`. Preview and summary need no key.
