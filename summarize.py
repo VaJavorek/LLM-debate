@@ -7,8 +7,8 @@ attempt records into CSV rows, reading-report entries, and task-status counts.
 write_report() and write_plots() create the human-readable outputs in summary/.
 Original snapshots and responses are read only; summaries can be regenerated.
 
-Keep the units of counting distinct: the outcomes plot counts model/repetition
-slots once, while the CSV and token plot include every attempt, including retries.
+Keep the units of counting distinct: the outcomes plot counts turns once, while
+the CSV and token plot include every attempt, including retries.
 Unavailable usage/cost stays unknown rather than becoming zero. Nothing here
 interprets or scores response content.
 """
@@ -26,7 +26,7 @@ from filelock import FileLock, Timeout
 
 # Reuse the same saved-record readers and status rules as generation. Importing
 # generate does not run its command-line entrypoint or initialize an API client.
-from generate import STATUSES, read_attempts, read_snapshot, state, tasks
+from generate import STATUSES, inspect_tasks, read_snapshot
 
 
 def number(value):
@@ -45,28 +45,31 @@ def collect(run_dir, snapshot):
         each never-attempted task. Earlier failed attempts are retained.
     reports: matching (row, original_record) pairs so the reading report can use
         the full response content without putting it in the metadata CSV.
-    counts: {model_label: {status: count}}, counting each model/repetition once.
+    counts: {model_label: {status: count}}, counting each turn once.
 
-    All entries follow configured model order, then repetition and attempt number.
+    Entries follow configured model order, then conversation, turn and attempt.
     latest_attempt identifies the most recent attempt, not the best response.
     """
     rows, reports = [], []
     counts = {model["label"]: dict.fromkeys(STATUSES, 0) for model in snapshot["spec"]["models"]}
-    for task in tasks(snapshot["spec"]):
-        records = read_attempts(run_dir, task)
-        counts[task["label"]][state(records)] += 1
+    for task, records, current in inspect_tasks(snapshot["spec"], run_dir):
+        counts[task["label"]][current] += 1
         # Show planned calls with no records too; their attempt number stays None.
-        for record in records or [{**task, "status": "remaining"}]:
+        for record in records or [{**task, "status": current}]:
             usage = record.get("usage")
             usage = usage if isinstance(usage, dict) else {}
-            row = {"model_label": task["label"], "requested_model": task["request"]["model"],
-                   "repetition": task["repetition"], "attempt": record.get("attempt"),
+            details = usage.get("completion_tokens_details")
+            details = details if isinstance(details, dict) else {}
+            row = {"model_label": task["label"], "requested_model": task["request_settings"]["model"],
+                   "repetition": task["repetition"], "turn": task["turn"], "attempt": record.get("attempt"),
                    "latest_attempt": not records or record.get("attempt") == records[-1]["attempt"],
-                   "status": record["status"], "returned_model": record.get("returned_model"),
+                   "status": record["status"], "turn_status": current,
+                   "blocked_reason": task["blocked_reason"], "returned_model": record.get("returned_model"),
                    "provider": record.get("provider"), "started_at": record.get("started_at"),
                    "elapsed_seconds": number(record.get("elapsed_seconds")),
                    "prompt_tokens": number(usage.get("prompt_tokens")),
                    "completion_tokens": number(usage.get("completion_tokens")),
+                   "reasoning_tokens": number(details.get("reasoning_tokens")),
                    "total_tokens": number(usage.get("total_tokens")),
                    "reported_cost_usd": number(usage.get("cost")),
                    "finish_reason": record.get("finish_reason"), "response_id": record.get("response_id"),
@@ -90,7 +93,7 @@ def write_report(path, snapshot, reports):
              "This report does not score or judge response content.", ""]
     for row, record in reports:
         lines.extend([f"## {row['model_label']} — repetition {row['repetition']} — "
-                      f"attempt {row['attempt'] or 'not started'}", "",
+                      f"turn {row['turn']} - attempt {row['attempt'] or 'not started'}", "",
                       f"Status: {row['status']} | Model: {row['requested_model']}", ""])
         if row["response_file"]:
             lines.extend([f"Original record: ../responses/{row['response_file']}", ""])
@@ -117,7 +120,7 @@ def write_report(path, snapshot, reports):
 def write_plots(output, rows, counts):
     """Create outcomes.png and tokens.png in the existing output directory.
 
-    outcomes.png counts each model/repetition once using its saved task status.
+    outcomes.png counts each turn once using its saved task status.
     tokens.png shows mean reported input/output tokens across all attempts,
     including retries. Missing values are excluded from each mean; captions show
     reported/attempted counts, or 'unknown' when no values are available.
@@ -129,7 +132,8 @@ def write_plots(output, rows, counts):
     import matplotlib.pyplot as plt
 
     labels = list(counts)
-    colors = {"completed": "#26775b", "failed": "#c45151", "unresolved": "#d7992b", "remaining": "#a4adb7"}
+    colors = {"completed": "#26775b", "failed": "#c45151", "unresolved": "#d7992b",
+              "blocked": "#726b94", "remaining": "#a4adb7"}
     with plt.rc_context({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False}):
         fig, ax = plt.subplots(figsize=(max(7, len(labels) * 1.5), 4.8), layout="constrained")
         bottom = [0] * len(labels)
@@ -138,7 +142,7 @@ def write_plots(output, rows, counts):
             values = [counts[label][status] for label in labels]
             ax.bar(labels, values, bottom=bottom, label=status, color=colors[status])
             bottom = [b + v for b, v in zip(bottom, values)]
-        ax.set(title="Call outcomes", ylabel="Independent model/repetition slots")
+        ax.set(title="Turn outcomes", ylabel="Planned turns (dependent within conversations)")
         ax.yaxis.get_major_locator().set_params(integer=True)
         ax.legend(loc="upper left", bbox_to_anchor=(1, 1))
         ax.tick_params(axis="x", labelrotation=20)

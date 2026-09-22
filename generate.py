@@ -1,4 +1,4 @@
-"""Preview an experiment by default; --run sends independent OpenRouter requests.
+"""Preview a fixed turn script by default; --run sends OpenRouter requests.
 
 Reading guide
 -------------
@@ -9,7 +9,7 @@ that accesses the network; the other helpers validate, display, or store data.
 
 The dictionaries used throughout this file have three distinct roles:
 * A snapshot contains the original config, resolved experiment spec, and hashes.
-* A task is one model/repetition slot, with the exact request to submit.
+* A task is one model/repetition/turn, resolved against saved earlier attempts.
 * An attempt records one try at that task. Explicit retries create new attempts,
   not new repetitions. Their earlier records remain available for inspection.
 
@@ -39,10 +39,12 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent
 ENDPOINT = "https://openrouter.ai/api/v1/chat/completions"
-# These describe a model/repetition slot, not the quality of its response.
-# "remaining" means never attempted; "unresolved" means no trustworthy outcome.
+# These describe a turn, not the quality of its response.
+# "remaining" means eligible and never attempted; "blocked" awaits valid history.
+# "unresolved" means no trustworthy outcome.
 # On-disk "pending" records become "unresolved" when read after interruption.
-STATUSES = ("completed", "failed", "unresolved", "remaining")
+STATUSES = ("completed", "failed", "unresolved", "blocked", "remaining")
+FORMAT_VERSION = 2
 
 
 def now():
@@ -79,7 +81,16 @@ def write_json(path, value):
             handle.write("\n")
             handle.flush()
             os.fsync(handle.fileno())
-        os.replace(temporary, path)
+        # Windows scanners/sync clients can briefly lock the destination. Retry
+        # only this local atomic replacement, never the generation request.
+        for replacement in range(6):
+            try:
+                os.replace(temporary, path)
+                break
+            except PermissionError:
+                if replacement == 5:
+                    raise
+                time.sleep(0.05 * (replacement + 1))
     finally:
         if os.path.exists(temporary):
             os.unlink(temporary)
@@ -163,14 +174,14 @@ def seed_list(value, repetitions):
 
 
 def load_config(path):
-    """Read YAML and its prompt, returning an unsaved experiment snapshot.
+    """Read YAML and ordered prompt files, returning an unsaved snapshot.
 
-    Resolve prompt_file relative to the YAML file. Preserve prompt text exactly,
+    Resolve prompt_files relative to the YAML file. Preserve prompt text exactly,
     and resolve common settings, seeds, and provider choices for every model.
     Per-model settings override common keys; nested settings are replaced whole.
 
     The returned dictionary contains configuration (the original parsed YAML),
-    spec (resolved messages/models/repetitions), fingerprint (a hash of spec),
+    spec (resolved prompts/models/repetitions), fingerprint (a hash of spec),
     and input_hashes (checksums of the original files). Separating those hashes
     allows harmless YAML formatting changes when resuming the same experiment.
     This function reads files only: it does not save records or make API calls.
@@ -181,20 +192,24 @@ def load_config(path):
         config = yaml.safe_load(config_bytes.decode("utf-8-sig"))
     except (yaml.YAMLError, UnicodeError):
         raise ValueError("Could not read configuration as UTF-8 YAML.") from None
-    check_keys(config, {"name", "prompt_file", "prompt_version", "system_message", "models",
+    check_keys(config, {"name", "prompt_files", "prompt_version", "system_message", "models",
                         "repetitions", "settings", "seeds", "provider"}, "experiment")
     name = safe_name(config.get("name"), "name")
     repetitions = config.get("repetitions")
     if type(repetitions) is not int or repetitions < 1:
         raise ValueError("repetitions must be a positive integer.")
-    prompt_path = path.parent / text(config.get("prompt_file"), "prompt_file")
-    # Reading bytes avoids automatic conversion of Windows CRLF prompt newlines.
-    prompt_bytes = prompt_path.read_bytes()
-    prompt = text(prompt_bytes.decode("utf-8"), "prompt")
-    messages = []
+    prompt_files = config.get("prompt_files")
+    if not isinstance(prompt_files, list) or not prompt_files:
+        raise ValueError("prompt_files must be a nonempty ordered list.")
+    prompts, prompt_hashes = [], []
+    for filename in prompt_files:
+        # Bytes preserve Windows CRLF newlines and all prompt whitespace.
+        prompt_bytes = (path.parent / text(filename, "prompt_files entry")).read_bytes()
+        prompts.append(text(prompt_bytes.decode("utf-8"), "prompt"))
+        prompt_hashes.append(digest(prompt_bytes))
+    system_message = None
     if "system_message" in config:
-        messages.append({"role": "system", "content": text(config["system_message"], "system_message")})
-    messages.append({"role": "user", "content": prompt})
+        system_message = text(config["system_message"], "system_message")
     defaults = settings(config.get("settings", {}))
     seeds = seed_list(config.get("seeds"), repetitions)
     provider = config.get("provider")
@@ -222,18 +237,17 @@ def load_config(path):
     if len({m["label"] for m in normalized}) != len(normalized):
         raise ValueError("Each model label must be unique.")
     spec = {"name": name, "prompt_version": text(config.get("prompt_version"), "prompt_version"),
-            "messages": messages, "repetitions": repetitions, "models": normalized}
-    return {"format_version": 1, "spec": spec, "fingerprint": digest(spec), "configuration": config,
-            "input_hashes": {"config_sha256": digest(config_bytes), "prompt_sha256": digest(prompt_bytes)}}
+            "prompts": prompts, "system_message": system_message,
+            "repetitions": repetitions, "models": normalized}
+    return {"format_version": FORMAT_VERSION, "spec": spec, "fingerprint": digest(spec), "configuration": config,
+            "input_hashes": {"config_sha256": digest(config_bytes), "prompt_sha256": prompt_hashes}}
 
 
 def tasks(spec):
-    """Yield one {label, repetition, request} dictionary per planned model call.
+    """Yield turn identities and request settings in conversation order.
 
-    Repetitions are numbered from 1 for filenames and --retry targets. Each
-    request contains the same independent messages, with no previous responses
-    added. A null seed is omitted rather than sent to the API as JSON null.
-    This prepares payloads only; yielding a task does not execute it.
+    Messages are resolved later, from verified saved responses. An unattempted
+    future turn has no exact request until its preceding replies are available.
     """
     for model in spec["models"]:
         safe_name(model["label"], "saved model label")
@@ -241,11 +255,13 @@ def tasks(spec):
             routing = {"allow_fallbacks": False, "require_parameters": True}
             if model["provider"] is not None:
                 routing["only"] = [model["provider"]]
-            payload = {"model": model["id"], "messages": spec["messages"], "stream": False,
+            payload = {"model": model["id"], "stream": False,
                        "provider": routing, **model["settings"]}
             if model["seeds"][index] is not None:
                 payload["seed"] = model["seeds"][index]
-            yield {"label": model["label"], "repetition": index + 1, "request": payload}
+            for turn in range(1, len(spec["prompts"]) + 1):
+                yield {"label": model["label"], "repetition": index + 1,
+                       "turn": turn, "request_settings": payload}
 
 
 def read_snapshot(run_dir):
@@ -256,7 +272,7 @@ def read_snapshot(run_dir):
     """
     try:
         snapshot = json.loads((Path(run_dir) / "experiment.json").read_text(encoding="utf-8"))
-        if snapshot["format_version"] != 1 or digest(snapshot["spec"]) != snapshot["fingerprint"]:
+        if snapshot["format_version"] != FORMAT_VERSION or digest(snapshot["spec"]) != snapshot["fingerprint"]:
             raise ValueError()
         list(tasks(snapshot["spec"]))
         return snapshot
@@ -264,42 +280,139 @@ def read_snapshot(run_dir):
         raise ValueError("Experiment snapshot is missing or damaged; do not restart into this folder.") from None
 
 
-def read_attempts(run_dir, task):
+def read_attempts(run_dir, task, journal):
     """Read one task's attempt records, sorted by increasing attempt number.
 
-    Verify that each record belongs to the expected request and that finalized
+    Verify that each record belongs to the expected request and that all
     records retain their checksums. Returned dictionaries include the filename.
     Pending or damaged records are represented as unresolved in memory, while
     the original files stay unchanged. Keeping them visible prevents a damaged
     result from being mistaken for a never-attempted, safe-to-send request.
-    An empty list means that no attempt files were found for this task.
+    An empty list means no attempt was registered or found for this task.
     """
-    prefix = f"{task['label']}__r{task['repetition']:04d}__a"
+    prefix = f"{task['label']}__r{task['repetition']:04d}__t{task['turn']:04d}__a"
     records = []
-    for path in (Path(run_dir) / "responses").glob(prefix + "*.json"):
+    filenames = {p.name for p in (Path(run_dir) / "responses").glob(prefix + "*.json")}
+    filenames.update(name for name in journal if name.startswith(prefix))
+    for filename in sorted(filenames):
+        path = Path(run_dir) / "responses" / filename
         number = path.stem[len(prefix):]
         if not number.isdigit() or int(number) < 1:
             raise ValueError("Unexpected response filename; inspect the response folder before proceeding.")
-        base = {"label": task["label"], "repetition": task["repetition"], "attempt": int(number),
-                "request": task["request"], "file": path.name}
+        base = {"label": task["label"], "repetition": task["repetition"], "turn": task["turn"],
+                "attempt": int(number), "file": path.name}
         try:
             record = json.loads(path.read_text(encoding="utf-8"))
-            if any(record.get(k) != base[k] for k in ("label", "repetition", "attempt", "request")):
+            if record.get("format_version") != FORMAT_VERSION or any(record.get(k) != base[k] for k in base if k != "file"):
                 raise ValueError()
             if record.get("status") not in {"pending", "completed", "failed", "unresolved"}:
                 raise ValueError()
-            if record["status"] != "pending":
-                # A checksum cannot include itself; it covers the other fields.
-                checksum = record.get("record_sha256")
-                if checksum != digest({k: v for k, v in record.items() if k != "record_sha256"}):
-                    raise ValueError()
+            checksum = record.get("record_sha256")
+            if checksum != digest({k: v for k, v in record.items() if k != "record_sha256"}):
+                raise ValueError()
+            registered = journal.get(path.name)
+            if registered is None:
+                raise ValueError()
+            if registered.get("status") != "pending" and registered.get("sha256") != checksum:
+                raise ValueError()
+            if task["request"] is None or record.get("request") != task["request"] or record.get("parents") != task["parents"]:
+                raise ValueError()
             if record["status"] == "completed" and not isinstance(record.get("response"), dict):
                 raise ValueError()
             records.append({**record, "file": path.name,
                             "status": "unresolved" if record["status"] == "pending" else record["status"]})
         except (OSError, ValueError, TypeError, AttributeError):
-            records.append({**base, "status": "unresolved", "error": "Unreadable or inconsistent attempt record."})
+            records.append({**base, "status": "unresolved", "error": "Missing, damaged, or inconsistent attempt/history record."})
+        # A known completed turn cannot be regenerated even if its file is lost.
+        records[-1]["known_completed"] = journal.get(path.name, {}).get("status") == "completed"
     return sorted(records, key=lambda r: r["attempt"])
+
+
+def read_journal(run_dir):
+    """Read the attempt registry so a deleted response never looks unattempted."""
+    path = Path(run_dir) / "attempts.json"
+    if not path.exists():
+        if (Path(run_dir) / "experiment.json").exists():
+            raise ValueError("Attempt registry is missing; inspect this run before proceeding.")
+        return {}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        entries = data["attempts"]
+        if data["format_version"] != FORMAT_VERSION or data["sha256"] != digest(entries):
+            raise ValueError()
+        if not isinstance(entries, dict):
+            raise ValueError()
+        for filename, entry in entries.items():
+            if not re.fullmatch(r"[a-z0-9][a-z0-9_-]*__r\d{4,}__t\d{4,}__a\d{4,}\.json", filename):
+                raise ValueError()
+            if entry["status"] not in {"pending", "completed", "failed", "unresolved"}:
+                raise ValueError()
+            if not re.fullmatch(r"[0-9a-f]{64}", entry["sha256"]):
+                raise ValueError()
+        return entries
+    except (OSError, ValueError, KeyError, TypeError):
+        raise ValueError("Attempt registry is damaged; inspect this run before proceeding.") from None
+
+
+def write_journal(run_dir, entries):
+    """Save the small registry before submission and after each saved outcome."""
+    write_json(Path(run_dir) / "attempts.json",
+               {"format_version": FORMAT_VERSION, "attempts": entries, "sha256": digest(entries)})
+
+
+def assistant_message(record):
+    """Return replayable assistant content, preserving reasoning blocks verbatim.
+
+    Refusal-only replies use the exact refusal text as content. Empty replies and
+    unsupported content envelopes cannot be used as conversational history.
+    Their complete original responses remain saved for later inspection.
+    """
+    message = record["response"]["choices"][0]["message"]
+    content = message.get("content")
+    if not isinstance(content, str) or not content.strip():
+        content = message.get("refusal")
+    if not isinstance(content, str) or not content.strip():
+        return None
+    replay = {"role": "assistant", "content": content}
+    if message.get("reasoning_details") is not None:
+        replay["reasoning_details"] = message["reasoning_details"]
+    elif message.get("reasoning") is not None:
+        replay["reasoning"] = message["reasoning"]
+    return replay
+
+
+def inspect_tasks(spec, run_dir):
+    """Resolve each turn against a verified chain; never invent future replies.
+
+    This generator reads a turn when reached, so outcomes written during a run
+    are immediately available to the next turn. Failed/unresolved/empty parents
+    block downstream calls. All readers (preview, runner, summary) use this path.
+    """
+    conversation = None
+    for task in tasks(spec):
+        key = (task["label"], task["repetition"])
+        if key != conversation:
+            conversation = key
+            history = ([{"role": "system", "content": spec["system_message"]}]
+                       if spec["system_message"] is not None else [])
+            parents, blocked = [], None
+        history = [*history, {"role": "user", "content": spec["prompts"][task["turn"] - 1]}]
+        task = {**task, "request": {**task["request_settings"], "messages": history} if blocked is None else None,
+                "parents": list(parents), "blocked_reason": blocked}
+        records = read_attempts(run_dir, task, read_journal(run_dir))
+        current = state(records) if records else ("blocked" if blocked else "remaining")
+        yield task, records, current
+        # Read again after yielding: the caller may have just saved this turn.
+        records = read_attempts(run_dir, task, read_journal(run_dir))
+        completed = next((r for r in records if r["status"] == "completed"), None)
+        replay = assistant_message(completed) if completed else None
+        if blocked is None:
+            if replay is None:
+                blocked = f"Turn {task['turn']} has no verified usable assistant reply."
+            else:
+                history = [*history, replay]
+                parents.append({"turn": task["turn"], "attempt": completed["attempt"],
+                                "file": completed["file"], "sha256": completed["record_sha256"]})
 
 
 def state(records):
@@ -344,7 +457,7 @@ def provenance():
 def call_openrouter(payload, api_key):
     """Send one prepared payload and return its outcome without writing files.
 
-    payload comes from tasks(); api_key is used only for authentication and the
+    payload comes from inspect_tasks(); api_key is used only for authentication and the
     credential-echo check. There are no client retries or redirects. The timeout
     tuple gives connection and read timeouts in seconds, not a total time budget.
 
@@ -358,7 +471,7 @@ def call_openrouter(payload, api_key):
     try:
         response = requests.post(ENDPOINT, json=payload,
                                  headers={"Authorization": f"Bearer {api_key}"},
-                                 timeout=(15, 300), allow_redirects=False)
+                                 timeout=(15, 1800), allow_redirects=False)
     except requests.RequestException as exc:
         # Exception messages may contain request details; retain only their type.
         return {"status": "unresolved", "elapsed_seconds": time.monotonic() - started,
@@ -375,6 +488,9 @@ def call_openrouter(payload, api_key):
         data = json.loads(body)
     except (ValueError, TypeError):
         data = None
+    if data is not None and api_key in json.dumps(data, ensure_ascii=False):
+        return {"status": "unresolved", "elapsed_seconds": result["elapsed_seconds"],
+                "error": "Response contained the API credential and was withheld from disk."}
     result["response"] = data
     if isinstance(data, dict):
         # Even an error response can report usage or cost worth retaining.
@@ -390,11 +506,12 @@ def call_openrouter(payload, api_key):
     choices = data.get("choices")
     choice = choices[0] if isinstance(choices, list) and choices and isinstance(choices[0], dict) else {}
     message = choice.get("message")
-    if not isinstance(message, dict) or choice.get("error") or choice.get("finish_reason") == "error":
+    result.update(finish_reason=choice.get("finish_reason"), native_finish_reason=choice.get("native_finish_reason"))
+    if (not isinstance(message, dict) or message.get("role", "assistant") != "assistant"
+            or choice.get("error") or choice.get("finish_reason") == "error"):
         result.update(status="unresolved", error="No complete message envelope returned; inspect the saved response.")
         return result
-    result.update(status="completed", output_text=message.get("content"),
-                  finish_reason=choice.get("finish_reason"), refusal=message.get("refusal"))
+    result.update(status="completed", output_text=message.get("content"), refusal=message.get("refusal"))
     return result
 
 
@@ -419,27 +536,38 @@ def prepare_run(snapshot, run_dir):
 def print_preview(snapshot, run_dir, retry):
     """Display exact inputs and saved-state counts without writing run files.
 
-    retry is the list of explicitly requested LABEL:REPETITION targets. Its
+    retry is the list of explicitly requested LABEL:REPETITION:TURN targets. Its
     eligibility is checked by run_experiment before any request is submitted.
     """
     spec = snapshot["spec"]
     counts = dict.fromkeys(STATUSES, 0)
     print(f"Experiment: {spec['name']} | prompt version: {spec['prompt_version']}")
-    for message in spec["messages"]:
-        print(f"\n--- Exact {message['role']} message ---\n{message['content']}")
+    if spec["system_message"] is not None:
+        print(f"\n--- Exact system message ---\n{spec['system_message']}")
+    for turn, prompt in enumerate(spec["prompts"], 1):
+        print(f"\n--- Fixed user turn {turn} ---\n{prompt}")
     print("\n--- Models and settings ---")
     for model in spec["models"]:
         print(f"{model['label']}: {model['id']}")
         print(f"  Settings: {json.dumps(model['settings'], ensure_ascii=False)}")
         print(f"  Seeds: {model['seeds']}; upstream: {model['provider'] or 'OpenRouter selects (recorded if reported)'}")
-    for task in tasks(spec):
-        counts[state(read_attempts(run_dir, task))] += 1
-    total = len(spec["models"]) * spec["repetitions"]
-    print(f"\n{len(spec['models'])} models x {spec['repetitions']} repetitions = {total} planned calls.")
+    attempts = 0
+    for task, records, current in inspect_tasks(spec, run_dir):
+        counts[current] += 1
+        attempts += len(records)
+        reply = "saved" if current == "completed" else "unknown"
+        print(f"  {task_key(task)}: {current}; assistant reply: {reply}")
+        if task["blocked_reason"]:
+            print(f"    {task['blocked_reason']}")
+    conversations = len(spec["models"]) * spec["repetitions"]
+    total = conversations * len(spec["prompts"])
+    print(f"\n{len(spec['models'])} models x {spec['repetitions']} repetitions = {conversations} conversations.")
+    print(f"{len(spec['prompts'])} turns per conversation = {total} planned calls; {attempts} saved attempts.")
     print_counts(counts)
-    print(f"Calls selected now: {len(retry) if retry else counts['remaining']}")
+    print(f"Eligible now: {len(retry) if retry else counts['remaining']}; later turns become eligible after valid replies.")
     print(f"Output folder: {run_dir}")
-    print("Each call receives these messages independently. Fallbacks are off; requested settings are required.")
+    print("Each conversation retains its own replies. Future assistant replies are unknown.")
+    print("Fallbacks are off; requested settings are required. Read timeout: 30 minutes.")
     print("Unspecified generation parameters use service defaults. No automatic retries.")
 
 
@@ -448,11 +576,16 @@ def print_counts(counts):
     print(" | ".join(f"{s}: {counts[s]}" for s in STATUSES))
 
 
+def task_key(task):
+    """Use the same explicit turn identity for logs and retry selection."""
+    return f"{task['label']}:{task['repetition']}:{task['turn']}"
+
+
 def run_experiment(snapshot, run_dir, api_key, retry):
     """Execute eligible tasks sequentially while holding the experiment lock.
 
     snapshot is produced by load_config; retry contains explicit
-    LABEL:REPETITION targets. With no targets, select only never-attempted tasks.
+    LABEL:REPETITION:TURN targets. With no targets, select never-attempted turns.
     With targets, select only those failed/unresolved tasks, retaining history.
 
     Write the experiment snapshot once and a pending record before each API call.
@@ -463,55 +596,70 @@ def run_experiment(snapshot, run_dir, api_key, retry):
     run_dir.parent.mkdir(parents=True, exist_ok=True)
     with FileLock(str(run_dir) + ".lock", timeout=0):
         saved = prepare_run(snapshot, run_dir)
-        all_tasks = list(tasks(snapshot["spec"]))
-        known = {f"{t['label']}:{t['repetition']}" for t in all_tasks}
+        inspected = list(inspect_tasks(snapshot["spec"], run_dir))
+        known = {task_key(t) for t, _, _ in inspected}
         if set(retry) - known:
-            raise ValueError("Retry target does not match a configured model label and repetition.")
+            raise ValueError("Retry target must match LABEL:REPETITION:TURN.")
         # Validate the whole selection before writing records or spending credits.
-        selected = []
-        for task in all_tasks:
-            records = read_attempts(run_dir, task)
-            current = state(records)
-            key = f"{task['label']}:{task['repetition']}"
-            if retry:
-                if key not in retry:
-                    continue
+        for task, records, current in inspected:
+            key = task_key(task)
+            if key in retry:
                 if current not in {"failed", "unresolved"}:
                     raise ValueError(f"{key} is {current}; retry only failed or unresolved calls.")
+                if any(r.get("known_completed") for r in records):
+                    raise ValueError(f"{key} was completed; restore the original record or use a new experiment.")
+                if task["request"] is None:
+                    raise ValueError(f"{key} has invalid prerequisites; restore its saved history first.")
+                if any(other["label"] == task["label"] and other["repetition"] == task["repetition"]
+                       and other["turn"] > task["turn"] and later_records
+                       for other, later_records, _ in inspected):
+                    raise ValueError(f"{key} has attempted descendants; restore history or use a new experiment.")
                 if current == "unresolved":
                     print(f"WARNING: {key} may already have incurred a charge. Explicit retry sends another paid request.")
-            elif current != "remaining":
-                continue
-            selected.append((task, 1 + max((r["attempt"] for r in records), default=0)))
         execution_provenance = provenance()
         if saved is None:
             # Keep the original snapshot; later attempts record their own runtime.
             snapshot = {**snapshot, "created_at": now(), "provenance": execution_provenance}
+            write_journal(run_dir, {})
             write_json(run_dir / "experiment.json", snapshot)
         if execution_provenance.get("git_dirty"):
             print("Code has uncommitted changes; this run is recorded as exploratory.")
-        for task, attempt in selected:
-            filename = f"{task['label']}__r{task['repetition']:04d}__a{attempt:04d}.json"
+        for task, records, current in inspect_tasks(snapshot["spec"], run_dir):
+            if retry:
+                if task_key(task) not in retry:
+                    continue
+            elif current != "remaining":
+                continue
+            attempt = 1 + max((r["attempt"] for r in records), default=0)
+            filename = f"{task['label']}__r{task['repetition']:04d}__t{task['turn']:04d}__a{attempt:04d}.json"
             path = run_dir / "responses" / filename
             if path.exists():
                 raise ValueError("Attempt filename already exists; refusing to overwrite it.")
-            record = {"format_version": 1, **task, "attempt": attempt, "status": "pending",
+            record = {"format_version": FORMAT_VERSION,
+                      **{k: task[k] for k in ("label", "repetition", "turn", "request", "parents")},
+                      "attempt": attempt, "status": "pending",
                       "endpoint": ENDPOINT, "started_at": now(), "execution_provenance": execution_provenance}
             # This must be durable before submission: otherwise an interrupted
             # paid call could look like a task that has never been attempted.
+            record["record_sha256"] = digest(record)
+            journal = read_journal(run_dir)
+            journal[filename] = {"status": "pending", "sha256": record["record_sha256"]}
+            write_journal(run_dir, journal)
             write_json(path, record)
-            print(f"Calling {task['label']} | repetition {task['repetition']} | attempt {attempt} ...", flush=True)
+            print(f"Calling {task_key(task)} | attempt {attempt} ...", flush=True)
             outcome = call_openrouter(task["request"], api_key)
             # Replace only this attempt's pending record, never an earlier result.
             record.update(outcome, finished_at=now())
-            record["record_sha256"] = digest(record)
+            record["record_sha256"] = digest({k: v for k, v in record.items() if k != "record_sha256"})
             write_json(path, record)
+            journal[filename] = {"status": record["status"], "sha256": record["record_sha256"]}
+            write_journal(run_dir, journal)
             print(f"  {record['status']} -> {path.name}", flush=True)
         counts = dict.fromkeys(STATUSES, 0)
-        for task in all_tasks:
-            counts[state(read_attempts(run_dir, task))] += 1
+        for _, _, current in inspect_tasks(snapshot["spec"], run_dir):
+            counts[current] += 1
         print_counts(counts)
-        return 1 if counts["failed"] or counts["unresolved"] else 0
+        return 1 if counts["failed"] or counts["unresolved"] or counts["blocked"] else 0
 
 
 def main(argv=None):
@@ -525,7 +673,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("config", type=Path, help="Experiment YAML (relative paths in YAML are relative to that file).")
     parser.add_argument("--run", action="store_true", help="Send paid requests. Without this flag, preview only.")
-    parser.add_argument("--retry", action="append", default=[], metavar="LABEL:REPETITION",
+    parser.add_argument("--retry", action="append", default=[], metavar="LABEL:REPETITION:TURN",
                         help="With --run, retry only named failed/unresolved calls; repeat this option for more calls.")
     args = parser.parse_args(argv)
     try:
