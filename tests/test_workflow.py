@@ -409,6 +409,8 @@ def test_outcomes_and_usable_continuations(turns, monkeypatch, kind):
     assert summarize.main([str(run_dir)]) == 0
     assert before == {p: p.read_bytes() for p in run_dir.rglob("*.json")}
     report = (run_dir / "summary" / "responses.md").read_text(encoding="utf-8")
+    assert "4 conversations; 12 planned turns" in report
+    assert report.index("## Model: alpha") < report.index("### Conversation 1") < report.index("#### Turn 1") < report.index("##### Attempt 1")
     assert "Finish reason: length" in report
     if kind == "refusal":
         assert message["refusal"] in report

@@ -23,15 +23,16 @@ precedence over `.env`. Preview and summary need no key.
 
 ## Prepare the experiment
 
-Keep actual inputs in the ignored `private/` folder. The local starter config and
-prompt deliberately contain placeholders; replace them before generation.
-For a fresh public clone, create these two files yourself.
+Keep actual inputs in the ignored `private/` folder. Create a configuration and
+one UTF-8 text file for each user turn. The following example is invented.
 
 `private/experiment.yaml` has this small shape:
 
 ```yaml
 name: pilot_01
-prompt_file: prompt.txt
+prompt_files:
+  - opening.txt
+  - followup.txt
 prompt_version: draft-1
 repetitions: 1
 settings: {}
@@ -40,8 +41,12 @@ models:
     id: REPLACE_WITH_OPENROUTER_MODEL_ID
 ```
 
-Put the literal prompt in `private/prompt.txt`. Its path is relative to the YAML
-file. Outputs always go under this repository's `runs/` folder.
+For example, `opening.txt` could contain "Should the moon village use bells?"
+and `followup.txt` could contain "Suggest another way to signal the moonrise."
+`prompt_files` is required, ordered and nonempty. Each file supplies one fixed
+user turn, preserving whitespace and newlines. Paths resolve relative to the YAML
+file. A single-question experiment uses a one-item list; there is no `prompt_file`
+interface. Outputs always go under this repository's `runs/` folder.
 
 - `name` and model `label`: unique lowercase letters, digits, `_` or `-`.
 - `id`: an explicit OpenRouter model ID. Automatic/latest aliases are rejected.
@@ -51,57 +56,89 @@ file. Outputs always go under this repository's `runs/` folder.
   service defaults; requested parameters must be supported by the selected endpoint.
 - A model can have its own `settings`, overriding matching common keys. Nested
   objects such as `reasoning` are replaced as a whole.
-- Optional `system_message`: literal text, sent before the user prompt.
+- Optional `system_message`: literal text, preceding each conversation's history.
 - Optional `seeds`: one integer or `null` per repetition. A model's own `seeds`
-  overrides the common list; `seeds: null` omits seeds for that model.
+  overrides the common list; `seeds: null` omits seeds for that model. If supplied,
+  the repetition's seed is used on every turn of that conversation.
 - Optional `provider`: one upstream provider identifier, globally or per model.
   Without it OpenRouter selects an upstream. Fallbacks remain disabled.
+  Base provider slugs may include endpoint variants; consult current routing
+  metadata before estimating costs.
 
 No settings, model count or repetition count are chosen by the scripts.
 Model IDs and seeds do not guarantee identical future API outputs.
+Before executing an experiment, check the public OpenRouter model/endpoint
+metadata for availability, supported parameters, token limits, routing and prices.
+Save a dated cost estimate under `private/`, including reasoning and repeated
+history. Preview does not fetch metadata, predict token usage or enforce a budget.
 
 ## Run and inspect
 
 | Command | What it does | Paid calls |
 |---|---|---|
-| `python generate.py private/experiment.yaml` | Displays exact messages, models, settings, remaining calls and destination. Writes no run files. | No |
-| `python generate.py private/experiment.yaml --run` | Sends only never-attempted calls and saves each outcome. | Yes |
+| `python generate.py private/experiment.yaml` | Displays the fixed script, settings, conversations, turn statuses and destination. Writes no run files. | No |
+| `python generate.py private/experiment.yaml --run` | Sends eligible never-attempted turns in conversation order and saves each outcome. | Yes |
 | `python summarize.py runs/pilot_01` | Rebuilds the reading report, CSV and two plots from saved files. | No |
 
-Every repetition is an independent request. There is no shared conversation,
-automatic retry, tool use or model judging. A completed refusal or truncated
-response is retained as a completed request, with its finish information.
+Each model/repetition starts a separate conversation. Its fixed user turns are
+sent in order with its own verified preceding assistant replies. Models run
+sequentially, with no history shared between conversations. Future replies remain
+unknown in previews; the script never adapts user prompts to generated answers.
+
+There are no automatic retries, tool calls or content judging. Connection timeout
+is 15 seconds; response read timeout is 30 minutes. A timeout remains unresolved
+because the request may have been charged. Refusals and truncated answers are
+saved as completed turns and their usable text is carried forward unchanged.
+For a refusal-only response, the exact refusal text becomes assistant content.
+Returned `reasoning_details` blocks retain their contents and order in history;
+plain `reasoning` is retained when structured blocks are absent. Empty or unusable
+responses remain saved and block later turns in that conversation.
 
 Run the same generation command to continue: completed calls are skipped;
-failed/unresolved calls are held. Change the experiment name before changing
-the prompt, model list, repetitions or settings. Cosmetic YAML formatting changes
+failed/unresolved calls and their downstream turns are held. Other conversations
+may proceed. Change the experiment name before changing the script, model list,
+repetitions or settings. Cosmetic YAML formatting changes
 do not create a different experiment.
 
 An explicit retry sends **only** the named failed/unresolved call:
 
 ```powershell
-python generate.py private/experiment.yaml --run --retry model_a:1
+python generate.py private/experiment.yaml --run --retry model_a:1:2
 ```
 
-Repeat `--retry` for additional targets. An unresolved call may already have been
+Targets always use `LABEL:REPETITION:TURN`, with numbers starting at 1.
+Repeat `--retry` for additional targets. Only named turns are sent; use the normal
+`--run` command afterward to continue eligible later turns. An unresolved call may already have been
 charged; retrying can incur another charge. Prior attempts remain saved. Completed
 calls cannot be retried: use a new experiment name for an intentional repeat.
+Damaged history must be restored before continuing; attempts with recorded
+descendants cannot be retried into a different conversation history. The attempt
+registry also prevents a deleted completed response from being regenerated.
 One process can use an experiment at a time; the lock is local, not cross-machine.
 
 ## Saved results
 
 `experiment.json` freezes inputs and records hashes, time, code revision/dirty
 status, Python and dependency versions. Each file in `responses/` holds one
-attempt's exact request, original returned body/content, metadata and outcome.
+attempt's model/repetition/turn identity, exact request, parent-attempt hashes,
+original returned body/content, usage, finish reason, metadata and outcome.
+All records use format version 2, including one-turn experiments. Filenames use
+`LABEL__r0001__t0001__a0001.json`. There is no legacy record reader.
+`attempts.json` registers each attempt before submission, alongside its pending
+record. Outcomes are saved immediately and indexed afterward. A crash at either
+write boundary holds that attempt rather than silently repeating it.
 Attempts also record the current code/runtime provenance when resuming later.
 Do not edit these files. Damaged or interrupted records are held as unresolved.
 
 The regenerated `summary/` contains:
 
-- `responses.md`: all attempts, arranged by model/repetition, for reading.
+- `responses.md`: all attempts, arranged by model → conversation → turn → attempt,
+  with fixed prompts, blocked states, finish information and reported usage/cost.
 - `summary.csv`: one row per attempt, including earlier failures; blank usage or
-  cost means unknown. An unattempted slot also appears, with no attempt number.
-- `outcomes.png`: final known outcome of each model/repetition slot.
+  cost means unknown, including unreported reasoning tokens. An unattempted turn
+  also appears, with no attempt number and a remaining or blocked state.
+- `outcomes.png`: final known outcome of each planned turn. Turns within a
+  conversation are dependent; attempts and conversations are different units.
 - `tokens.png`: mean reported input/output tokens per attempt, including retries;
   labels show how many attempts reported usage. Missing values are excluded.
 

@@ -91,10 +91,30 @@ def write_report(path, snapshot, reports):
              "Local reading copy. Original responses remain in responses/.",
              "All attempts are included; earlier failures are not discarded.",
              "This report does not score or judge response content.", ""]
+    conversations = len(snapshot["spec"]["models"]) * snapshot["spec"]["repetitions"]
+    turns = conversations * len(snapshot["spec"]["prompts"])
+    attempts = sum(row["attempt"] is not None for row, _ in reports)
+    lines.extend([f"{conversations} conversations; {turns} planned turns; {attempts} saved attempts.", ""])
+    previous = (None, None, None)
     for row, record in reports:
-        lines.extend([f"## {row['model_label']} — repetition {row['repetition']} — "
-                      f"turn {row['turn']} - attempt {row['attempt'] or 'not started'}", "",
+        identity = (row["model_label"], row["repetition"], row["turn"])
+        if identity[0] != previous[0]:
+            lines.extend([f"## Model: {identity[0]}", ""])
+        if identity[:2] != previous[:2]:
+            lines.extend([f"### Conversation {identity[1]}", ""])
+        if identity != previous:
+            lines.extend([f"#### Turn {identity[2]}", "",
+                          f"Turn status: {row['turn_status']}", ""])
+            prompt = snapshot["spec"]["prompts"][identity[2] - 1]
+            lines.extend(["Fixed user prompt:", "", fenced(prompt), ""])
+        previous = identity
+        lines.extend([f"##### Attempt {row['attempt'] or 'not started'}", "",
                       f"Status: {row['status']} | Model: {row['requested_model']}", ""])
+        if row["blocked_reason"]:
+            lines.extend([row["blocked_reason"], ""])
+        usage = " | ".join(f"{key}: {row[key] if row[key] is not None else 'unknown'}"
+                           for key in ("prompt_tokens", "completion_tokens", "reasoning_tokens", "reported_cost_usd"))
+        lines.extend([usage, ""])
         if row["response_file"]:
             lines.extend([f"Original record: ../responses/{row['response_file']}", ""])
         if row["finish_reason"]:
@@ -103,18 +123,22 @@ def write_report(path, snapshot, reports):
             lines.extend([row["error"], ""])
         content = record.get("output_text")
         # An explicit refusal may be the only available response content.
-        if content is None:
-            content = record.get("refusal")
+        if content is None or (isinstance(content, str) and not content.strip()):
+            content = record.get("refusal") or content
         if content is None:
             lines.extend(["No response text available. Check the original record for details.", ""])
         else:
             if not isinstance(content, str):
                 content = json.dumps(content, ensure_ascii=False, indent=2)
-            # Fence arbitrary model Markdown so it cannot masquerade as report structure.
-            longest = max((len(piece) for piece in re.findall(r"`+", content)), default=0)
-            fence = "`" * max(3, longest + 1)
-            lines.extend([fence + "text", content, fence, ""])
+            lines.extend([fenced(content), ""])
     path.write_text("\n".join(lines), encoding="utf-8", newline="\n")
+
+
+def fenced(content):
+    """Fence arbitrary prompt/response Markdown without changing its text."""
+    longest = max((len(piece) for piece in re.findall(r"`+", content)), default=0)
+    fence = "`" * max(3, longest + 1)
+    return f"{fence}text\n{content}\n{fence}"
 
 
 def write_plots(output, rows, counts):
