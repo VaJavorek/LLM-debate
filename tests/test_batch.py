@@ -251,3 +251,33 @@ def test_item_rules_go_only_to_their_item():
     assert 'Do not use "current", "now", "today"' in by_item["C1-2"]
     assert '"current"' not in by_item["C1-1"]
     assert 'do not add polite words such as "please"' in by_item["C1-1"]
+
+
+def test_study_records_do_not_count_as_uncommitted_code(tmp_path, monkeypatch):
+    """New or changed files in private/ and runs/ leave git_dirty False; a code change sets it."""
+    import shutil
+    import subprocess
+    if shutil.which("git") is None:
+        pytest.skip("git not available")
+
+    def git(*args):
+        subprocess.run(["git", *args], cwd=tmp_path, check=True, capture_output=True)
+
+    git("init", "-q")
+    git("config", "user.email", "test@example.com")
+    git("config", "user.name", "Test")
+    (tmp_path / "code.py").write_text("x = 1\n")
+    (tmp_path / "private").mkdir()
+    (tmp_path / "private" / "prompts.csv").write_text("prompt_id,text\n")
+    git("add", ".")
+    git("commit", "-q", "-m", "start")
+    monkeypatch.setattr(generate, "ROOT", tmp_path)
+
+    (tmp_path / "private" / "prompts.csv").write_text("prompt_id,text\nA,hello\n")
+    (tmp_path / "private" / "batch.yaml").write_text("name: x\n")
+    (tmp_path / "runs" / "main_01--a").mkdir(parents=True)
+    (tmp_path / "runs" / "main_01--a" / "experiment.json").write_text("{}")
+    assert generate.provenance()["git_dirty"] is False
+
+    (tmp_path / "code.py").write_text("x = 2\n")
+    assert generate.provenance()["git_dirty"] is True

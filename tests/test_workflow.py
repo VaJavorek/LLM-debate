@@ -285,10 +285,12 @@ def test_error_responses_keep_reported_usage(experiment, monkeypatch):
 
 def test_private_paths_are_ignored_and_public_entrypoints_are_not():
     root = Path(__file__).resolve().parents[1]
-    private_paths = ["AGENTS.md", "CONTEXT.md", ".env", ".env.local", "private/experiment.yaml",
-                     "research/notes.md", "notes/draft.md", "data/source.txt", "runs/pilot_01/experiment.json",
+    private_paths = ["AGENTS.md", "CONTEXT.md", ".env", ".env.local", ".envcd", "private/generated/main_01/p1.yaml",
+                     "research/notes.md", "notes/draft.md", "data/source.txt", "runs/main_01--p1.lock",
                      "results/table.csv", "outputs/report.md", ".venv/pyvenv.cfg"]
-    public_paths = [".env.example", "generate.py", "summarize.py", "README.md", "requirements.txt", "tests/test_workflow.py"]
+    # The study records (prompt tables, decisions, raw model logs) are tracked for transparency.
+    public_paths = [".env.example", "generate.py", "summarize.py", "README.md", "requirements.txt", "tests/test_workflow.py",
+                    "private/prompts.csv", "private/experiment.yaml", "runs/pilot_01/experiment.json"]
     result = subprocess.run(["git", "check-ignore", "--no-index", "-z", "--stdin"], cwd=root,
                             input=("\0".join(private_paths + public_paths) + "\0").encode(), capture_output=True)
     assert result.returncode == 0

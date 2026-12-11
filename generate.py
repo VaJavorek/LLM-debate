@@ -431,6 +431,8 @@ def provenance():
 
     Record the Git revision, whether the working tree has changes, Python and
     package versions, and the requirements-file hash. Unavailable facts are None.
+    The study records in private/ and runs/ are tracked by Git but are data, not
+    code, so changes there do not count as uncommitted code.
     The runner captures this again for each invocation, including resumed runs.
     """
     def git(*args):
@@ -441,7 +443,8 @@ def provenance():
         except (OSError, subprocess.CalledProcessError):
             return None
     revision = git("rev-parse", "HEAD")
-    dirty = git("status", "--porcelain", "--untracked-files=normal")
+    dirty = git("status", "--porcelain", "--untracked-files=normal", "--", ".",
+                ":(exclude)private", ":(exclude)runs")
     requirement_path = ROOT / "requirements.txt"
     versions = {}
     for package in ("requests", "PyYAML", "python-dotenv", "matplotlib", "filelock", "pytest"):

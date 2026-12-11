@@ -179,7 +179,8 @@ Git. The study records are tracked for transparency: `private/` (prompt tables,
 the prompt workbook with the original prompts and the decision log, paraphrase
 picks) and `runs/` (every request and answer). `private/generated/` and lock
 files are rebuilt and stay out. Review filenames before committing. Use a clean
-code commit for formal runs; uncommitted code is marked exploratory.
+code commit for formal runs; uncommitted code is marked exploratory. Changes in
+`private/` and `runs/` do not count as uncommitted code.
 
 ```powershell
 python -m pytest -q
