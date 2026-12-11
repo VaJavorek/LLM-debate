@@ -1,0 +1,8 @@
+name: para_03
+prompt_table: para_03_requests.csv
+prompt_version: paraphrase-1
+repetitions: 1
+settings: {}
+models:
+- label: paraphraser
+  id: nvidia/nemotron-3-ultra-550b-a55b:free

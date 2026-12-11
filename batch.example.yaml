@@ -1,0 +1,21 @@
+# Copy to private/batch.yaml and fill in the model IDs. Keep prompts.csv in private/ too.
+name: main_01
+prompt_table: prompts.csv        # relative to this file; one row per prompt
+id_column: prompt_id             # unique id per row (default prompt_id)
+text_column: text                # exact text sent as the user message (default text)
+prompt_version: "2026-12-09"   # quoted, so YAML keeps it as text
+repetitions: 3
+settings: {}                     # empty = each service's default settings, no system message
+models:
+  - label: claude
+    id: REPLACE_WITH_OPENROUTER_MODEL_ID
+  - label: openai
+    id: REPLACE_WITH_OPENROUTER_MODEL_ID
+  - label: grok
+    id: REPLACE_WITH_OPENROUTER_MODEL_ID
+  - label: open_1
+    id: REPLACE_WITH_OPENROUTER_MODEL_ID
+  - label: open_2
+    id: REPLACE_WITH_OPENROUTER_MODEL_ID
+  - label: open_3
+    id: REPLACE_WITH_OPENROUTER_MODEL_ID

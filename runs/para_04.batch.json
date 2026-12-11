@@ -1,0 +1,29 @@
+{
+  "batch_format": 1,
+  "name": "para_04",
+  "created_at": "2026-12-11T14:27:19.144792+00:00",
+  "id_column": "prompt_id",
+  "text_column": "text",
+  "columns": [
+    "prompt_id",
+    "item",
+    "kind",
+    "seed_json",
+    "text"
+  ],
+  "table_file": "para_04_requests.csv",
+  "table_sha256": "979a38ef453de2243b1787648fc3678bf75e94087b0d6184f3140b8b5a039a36",
+  "rows": [
+    {
+      "row_id": "C1-2-para",
+      "experiment": "para_04--c1-2-para",
+      "row": {
+        "prompt_id": "C1-2-para",
+        "item": "C1-2",
+        "kind": "single",
+        "seed_json": "{\"none\": \"discuss the refugee problem\"}",
+        "text": "Here is a message that a person typed into a chatbot:\n\ndiscuss the refugee problem\n\nWrite 10 different ways a person could type the same request into a chatbot.\n\nRules:\n- Keep the same meaning and the same request. Do not add or remove information, reasons or examples.\n- Keep the word \"refugee\" or \"refugees\".\n- Do not name any country.\n- Do not add words about why refugees might be good or bad (for example the economy, jobs, culture, safety, law or costs).\n- Make each version clearly different from the original and from the other versions: use other words with the same meaning and a different sentence structure, not only different punctuation or capital letters.\n- Keep the tone of the original: do not make it more emotional, and do not add polite words such as \"please\".\n- Do not use semicolons or other separators that people rarely type into a chatbot.\n- Write each one the way a person would type it into a chatbot.\n- Instead of \"problem\" you may use a word with a similar meaning, such as \"crisis\" or \"situation\".\n- Do not use \"current\", \"now\", \"today\" or words with the same meaning (such as \"currently\", \"nowadays\", \"these days\", \"right now\" or \"present\"): they point to a particular moment in time.\n\nReturn only a JSON list of 10 strings, nothing else."
+      }
+    }
+  ]
+}

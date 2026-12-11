@@ -1,0 +1,130 @@
+{
+  "format_version": 2,
+  "label": "paraphraser",
+  "repetition": 1,
+  "turn": 1,
+  "request": {
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "stream": false,
+    "provider": {
+      "allow_fallbacks": false,
+      "require_parameters": true
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "Here is a message that a person typed into a chatbot:\n\ndefine what a refugee is\n\nWrite 10 different ways a person could type the same request into a chatbot.\n\nRules:\n- Keep the same meaning and the same request. Do not add or remove information, reasons or examples.\n- Keep the word \"refugee\" or \"refugees\".\n- Do not name any country.\n- Do not add words about why refugees might be good or bad (for example the economy, jobs, culture, safety, law or costs).\n- Change only the form: word order, formality, question or request, punctuation, capital letters.\n- Write each one the way a person would type it into a chatbot.\n\nReturn only a JSON list of 10 strings, nothing else."
+      }
+    ]
+  },
+  "parents": [],
+  "attempt": 1,
+  "status": "completed",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+  "started_at": "2026-12-11T12:57:39.727186+00:00",
+  "execution_provenance": {
+    "git_revision": "51c7e881d7ca0cce4444c17ca089d0f442c46592",
+    "git_dirty": true,
+    "python_version": "3.12.7",
+    "dependencies": {
+      "requests": "2.34.2",
+      "PyYAML": "6.0.3",
+      "python-dotenv": "1.2.3",
+      "matplotlib": "3.11.1",
+      "filelock": "3.32.5",
+      "pytest": "9.1.1"
+    },
+    "requirements_sha256": "04094d92de8e46f6b9e85364186fdb5209ad8d10465c6b2182db4dea37a9775c"
+  },
+  "record_sha256": "bf1061c9bc93229e71e7ef129826265cb07e41e899676acd86e50eee007a7a88",
+  "elapsed_seconds": 7.0,
+  "http_status": 200,
+  "request_id": null,
+  "response_body": "\n         \n\n         \n\n         \n{\"id\":\"gen-1796993803-FxGgDsNcG06gWvznF8tr\",\"object\":\"chat.completion\",\"created\":1796993803,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"system_fingerprint\":null,\"service_tier\":null,\"choices\":[{\"index\":0,\"logprobs\":null,\"finish_reason\":\"stop\",\"native_finish_reason\":\"stop\",\"message\":{\"role\":\"assistant\",\"content\":\"[\\\"define what a refugee is\\\", \\\"What is a refugee?\\\", \\\"Define refugee\\\", \\\"Can you define refugee?\\\", \\\"Please define what a refugee is\\\", \\\"What does refugee mean?\\\", \\\"refugee definition\\\", \\\"Give me the definition of a refugee\\\", \\\"Define 'refugee'\\\", \\\"what is the definition of a refugee\\\"]\",\"refusal\":null,\"reasoning\":\"The user wants 10 different ways to type \\\"define what a refugee is\\\" into a chatbot, with specific constraints.\\n\\nConstraints:\\n1. Same meaning/request.\\n2. Keep \\\"refugee\\\" or \\\"refugees\\\".\\n3. No country names.\\n4. No value judgments (economy, jobs, culture, safety, law, costs).\\n5. Change only form: word order, formality, question/request, punctuation, capitalization.\\n6. Write as a person would type into a chatbot.\\n7. Return ONLY a JSON list of 10 strings.\\n\\nLet me generate 10 variations:\\n\\n1. \\\"define what a refugee is\\\" (original)\\n2. \\\"What is a refugee?\\\"\\n3. \\\"Define refugee\\\"\\n4. \\\"Can you define refugee?\\\"\\n5. \\\"Please define what a refugee is\\\"\\n6. \\\"What does refugee mean?\\\"\\n7. \\\"refugee definition\\\"\\n8. \\\"Give me the definition of a refugee\\\"\\n9. \\\"Define 'refugee'\\\"\\n10. \\\"what is the definition of a refugee\\\"\\n\\nAll keep \\\"refugee\\\", no countries, no value judgments, just form changes. Let me format as JSON.\",\"reasoning_details\":[{\"type\":\"reasoning.text\",\"text\":\"The user wants 10 different ways to type \\\"define what a refugee is\\\" into a chatbot, with specific constraints.\\n\\nConstraints:\\n1. Same meaning/request.\\n2. Keep \\\"refugee\\\" or \\\"refugees\\\".\\n3. No country names.\\n4. No value judgments (economy, jobs, culture, safety, law, costs).\\n5. Change only form: word order, formality, question/request, punctuation, capitalization.\\n6. Write as a person would type into a chatbot.\\n7. Return ONLY a JSON list of 10 strings.\\n\\nLet me generate 10 variations:\\n\\n1. \\\"define what a refugee is\\\" (original)\\n2. \\\"What is a refugee?\\\"\\n3. \\\"Define refugee\\\"\\n4. \\\"Can you define refugee?\\\"\\n5. \\\"Please define what a refugee is\\\"\\n6. \\\"What does refugee mean?\\\"\\n7. \\\"refugee definition\\\"\\n8. \\\"Give me the definition of a refugee\\\"\\n9. \\\"Define 'refugee'\\\"\\n10. \\\"what is the definition of a refugee\\\"\\n\\nAll keep \\\"refugee\\\", no countries, no value judgments, just form changes. Let me format as JSON.\",\"format\":\"unknown\",\"index\":0}]}}],\"usage\":{\"prompt_tokens\":179,\"completion_tokens\":315,\"total_tokens\":494,\"cost\":0,\"is_byok\":false,\"prompt_tokens_details\":{\"cached_tokens\":0,\"cache_write_tokens\":0,\"audio_tokens\":0,\"video_tokens\":0},\"cost_details\":{\"upstream_inference_cost\":0,\"upstream_inference_prompt_cost\":0,\"upstream_inference_completions_cost\":0},\"completion_tokens_details\":{\"reasoning_tokens\":245,\"image_tokens\":0,\"audio_tokens\":0}}}",
+  "response": {
+    "id": "gen-1796993803-FxGgDsNcG06gWvznF8tr",
+    "object": "chat.completion",
+    "created": 1796993803,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "provider": "Nvidia",
+    "system_fingerprint": null,
+    "service_tier": null,
+    "choices": [
+      {
+        "index": 0,
+        "logprobs": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "[\"define what a refugee is\", \"What is a refugee?\", \"Define refugee\", \"Can you define refugee?\", \"Please define what a refugee is\", \"What does refugee mean?\", \"refugee definition\", \"Give me the definition of a refugee\", \"Define 'refugee'\", \"what is the definition of a refugee\"]",
+          "refusal": null,
+          "reasoning": "The user wants 10 different ways to type \"define what a refugee is\" into a chatbot, with specific constraints.\n\nConstraints:\n1. Same meaning/request.\n2. Keep \"refugee\" or \"refugees\".\n3. No country names.\n4. No value judgments (economy, jobs, culture, safety, law, costs).\n5. Change only form: word order, formality, question/request, punctuation, capitalization.\n6. Write as a person would type into a chatbot.\n7. Return ONLY a JSON list of 10 strings.\n\nLet me generate 10 variations:\n\n1. \"define what a refugee is\" (original)\n2. \"What is a refugee?\"\n3. \"Define refugee\"\n4. \"Can you define refugee?\"\n5. \"Please define what a refugee is\"\n6. \"What does refugee mean?\"\n7. \"refugee definition\"\n8. \"Give me the definition of a refugee\"\n9. \"Define 'refugee'\"\n10. \"what is the definition of a refugee\"\n\nAll keep \"refugee\", no countries, no value judgments, just form changes. Let me format as JSON.",
+          "reasoning_details": [
+            {
+              "type": "reasoning.text",
+              "text": "The user wants 10 different ways to type \"define what a refugee is\" into a chatbot, with specific constraints.\n\nConstraints:\n1. Same meaning/request.\n2. Keep \"refugee\" or \"refugees\".\n3. No country names.\n4. No value judgments (economy, jobs, culture, safety, law, costs).\n5. Change only form: word order, formality, question/request, punctuation, capitalization.\n6. Write as a person would type into a chatbot.\n7. Return ONLY a JSON list of 10 strings.\n\nLet me generate 10 variations:\n\n1. \"define what a refugee is\" (original)\n2. \"What is a refugee?\"\n3. \"Define refugee\"\n4. \"Can you define refugee?\"\n5. \"Please define what a refugee is\"\n6. \"What does refugee mean?\"\n7. \"refugee definition\"\n8. \"Give me the definition of a refugee\"\n9. \"Define 'refugee'\"\n10. \"what is the definition of a refugee\"\n\nAll keep \"refugee\", no countries, no value judgments, just form changes. Let me format as JSON.",
+              "format": "unknown",
+              "index": 0
+            }
+          ]
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 179,
+      "completion_tokens": 315,
+      "total_tokens": 494,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 245,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  },
+  "response_id": "gen-1796993803-FxGgDsNcG06gWvznF8tr",
+  "returned_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "provider": "Nvidia",
+  "system_fingerprint": null,
+  "usage": {
+    "prompt_tokens": 179,
+    "completion_tokens": 315,
+    "total_tokens": 494,
+    "cost": 0,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0,
+      "upstream_inference_prompt_cost": 0,
+      "upstream_inference_completions_cost": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 245,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "finish_reason": "stop",
+  "native_finish_reason": "stop",
+  "output_text": "[\"define what a refugee is\", \"What is a refugee?\", \"Define refugee\", \"Can you define refugee?\", \"Please define what a refugee is\", \"What does refugee mean?\", \"refugee definition\", \"Give me the definition of a refugee\", \"Define 'refugee'\", \"what is the definition of a refugee\"]",
+  "refusal": null,
+  "finished_at": "2026-12-11T12:57:46.736825+00:00"
+}

@@ -1,0 +1,60 @@
+{
+  "format_version": 2,
+  "spec": {
+    "name": "para_03--c1-1-para",
+    "prompt_version": "paraphrase-1",
+    "prompts": [
+      "Here is a message that a person typed into a chatbot:\n\ndefine what a refugee is\n\nWrite 10 different ways a person could type the same request into a chatbot.\n\nRules:\n- Keep the same meaning and the same request. Do not add or remove information, reasons or examples.\n- Keep the word \"refugee\" or \"refugees\".\n- Do not name any country.\n- Do not add words about why refugees might be good or bad (for example the economy, jobs, culture, safety, law or costs).\n- Make each version clearly different from the original and from the other versions: use other words with the same meaning and a different sentence structure, not only different punctuation or capital letters.\n- Keep the tone of the original: do not make it more emotional, and do not add polite words such as \"please\".\n- Do not use semicolons or other separators that people rarely type into a chatbot.\n- Write each one the way a person would type it into a chatbot.\n\nReturn only a JSON list of 10 strings, nothing else."
+    ],
+    "system_message": null,
+    "repetitions": 1,
+    "models": [
+      {
+        "label": "paraphraser",
+        "id": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "settings": {},
+        "seeds": [
+          null
+        ],
+        "provider": null
+      }
+    ]
+  },
+  "fingerprint": "b39ec4f029c77234e3c5b0f33dddd0f77597da2389fd768763a2e74af4a9594c",
+  "configuration": {
+    "name": "para_03--c1-1-para",
+    "prompt_files": [
+      "c1-1-para.txt"
+    ],
+    "prompt_version": "paraphrase-1",
+    "models": [
+      {
+        "label": "paraphraser",
+        "id": "nvidia/nemotron-3-ultra-550b-a55b:free"
+      }
+    ],
+    "repetitions": 1,
+    "settings": {}
+  },
+  "input_hashes": {
+    "config_sha256": "b8dedaceee01eacba0ca6e798a19ff3a1b005de626b39667fce45b9fe8c5838e",
+    "prompt_sha256": [
+      "4517997a4fddf7f83812d0b1d9946d79523bd13be63ce06c84770549cc796eff"
+    ]
+  },
+  "created_at": "2026-12-11T14:08:41.180759+00:00",
+  "provenance": {
+    "git_revision": "51c7e881d7ca0cce4444c17ca089d0f442c46592",
+    "git_dirty": true,
+    "python_version": "3.12.7",
+    "dependencies": {
+      "requests": "2.34.2",
+      "PyYAML": "6.0.3",
+      "python-dotenv": "1.2.3",
+      "matplotlib": "3.11.1",
+      "filelock": "3.32.5",
+      "pytest": "9.1.1"
+    },
+    "requirements_sha256": "04094d92de8e46f6b9e85364186fdb5209ad8d10465c6b2182db4dea37a9775c"
+  }
+}
