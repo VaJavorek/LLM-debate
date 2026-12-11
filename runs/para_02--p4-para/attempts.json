@@ -1,0 +1,10 @@
+{
+  "format_version": 2,
+  "attempts": {
+    "paraphraser__r0001__t0001__a0001.json": {
+      "status": "completed",
+      "sha256": "d74cfc28944a5bd9500ec3eb90e955a3696c251a1b7361288c24c76f18493ee2"
+    }
+  },
+  "sha256": "a5aa8eca1ff079eb88603d6c760ecfb88be0f33812e80cca1a3d7be513f23a93"
+}

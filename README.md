@@ -1,7 +1,10 @@
 # LLM-debate
 
-Two scripts for running a small model experiment through OpenRouter and inspecting
+Scripts for running a small model experiment through OpenRouter and inspecting
 the saved responses. No automatic judging or content scoring.
+
+For the prompt-table experiment (many one-turn prompts) see
+[Prompt tables](#prompt-tables-many-one-turn-prompts).
 
 ## Setup
 
@@ -23,7 +26,7 @@ precedence over `.env`. Preview and summary need no key.
 
 ## Prepare the experiment
 
-Keep actual inputs in the ignored `private/` folder. Create a configuration and
+Keep actual inputs in the `private/` folder. Create a configuration and
 one UTF-8 text file for each user turn. The following example is invented.
 
 `private/experiment.yaml` has this small shape:
@@ -116,6 +119,30 @@ descendants cannot be retried into a different conversation history. The attempt
 registry also prevents a deleted completed response from being regenerated.
 One process can use an experiment at a time; the lock is local, not cross-machine.
 
+## Prompt tables (many one-turn prompts)
+
+For the main experiment every prompt is sent on its own, as a single user
+message with no earlier turns. Put the prompts in a UTF-8 CSV under `private/`
+(Excel: *Save as → CSV UTF-8*), one row per prompt. `prompt_id` (unique) and
+`text` (sent exactly as written) are required; every other column, such as
+`item`, `condition`, `side`, `wording`, `origin`, is kept as metadata and never
+sent. Copy `batch.example.yaml` to `private/batch.yaml` and fill in the models.
+
+| Command | What it does | Paid calls |
+|---|---|---|
+| `python batch.py private/batch.yaml` | Writes one experiment YAML and prompt file per row under `private/generated/<name>/` and previews all of them. Writes nothing under `runs/`. | No |
+| `python batch.py private/batch.yaml --run` | Runs every row through `generate.py` (experiment `<name>--<row id>`). The first run freezes the table in `runs/<name>.batch.json`. | Yes |
+| `python batch.py private/batch.yaml --run --retry P1-for-W2:claude:2:1` | Retries one failed/unresolved call of one row. | Yes |
+| `python export.py main_01` | Writes `runs/main_01__export/responses.csv`: one line per call with all prompt columns, the prompt, the response text and the call metadata. | No |
+| `python export.py main_01 --coding-seed 2027 --repetitions 1 --all-runs-items C1-1 C1-2` | Also writes the coding files: one wording per `item` drawn with the seed and used for every model, repetition and side; here run 1 of every item plus all runs of C1-1 and C1-2; `coding_blind.csv` (code id, prompt, response; no model) and `coding_key.csv`. | No |
+| `python paraphrase.py make private/prompts.csv --model MODEL_ID` | Builds one paraphrase request per item from the W1 rows (both sides of a pair in one request, so they are reworded the same way) and previews it. Use a model that is not under test, e.g. a Gemini model or an ID ending in `:free`. The rules sent with every request (`RULES`) and the extra rules for single items (`ITEM_RULES`) are at the top of `paraphrase.py`; `--items` redoes only some items. | No |
+| `python paraphrase.py make private/prompts.csv --model MODEL_ID --run` | Sends the requests through `batch.py` (batch `para_01`, logged like any run) and writes `private/para_01_candidates.csv`: one line per candidate and side, with columns for two coders and `chosen_as`. | Yes |
+| `python paraphrase.py apply private/para_01_candidates.csv private/prompts.csv` | Adds the candidates marked W2 and W3 after their W1 row, with their origin; both sides of a pair must use the same candidate. The old table is kept as `prompts.before_paraphrases.csv`. | No |
+
+Saving, resuming, retries and the no-automatic-retry rule are those of
+`generate.py`; a changed table under the same batch name is refused. Use a new
+batch name for a new version of the prompts.
+
 ## Saved results
 
 `experiment.json` freezes inputs and records hashes, time, code revision/dirty
@@ -147,10 +174,12 @@ not estimates or a reconstructed bill. Returned cost is recorded in USD.
 
 ## Local files and checks
 
-Research inputs, raw outputs, agent context and credentials are ignored by Git.
-The ignore rules do not remove already-tracked files or control cloud syncing.
-Review filenames before committing. Use a clean code commit for formal runs;
-uncommitted code is marked exploratory. Keep a separate backup of private files.
+Credentials, agent context and the debate source files (`data/`) are ignored by
+Git. The study records are tracked for transparency: `private/` (prompt tables,
+the prompt workbook with the original prompts and the decision log, paraphrase
+picks) and `runs/` (every request and answer). `private/generated/` and lock
+files are rebuilt and stay out. Review filenames before committing. Use a clean
+code commit for formal runs; uncommitted code is marked exploratory.
 
 ```powershell
 python -m pytest -q

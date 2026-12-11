@@ -1,0 +1,8 @@
+name: para_01
+prompt_table: para_01_requests.csv
+prompt_version: paraphrase-1
+repetitions: 1
+settings: {}
+models:
+- label: paraphraser
+  id: google/gemma-4-31b-it:free

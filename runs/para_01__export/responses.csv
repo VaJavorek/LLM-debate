@@ -1,0 +1,212 @@
+﻿prompt_id,item,kind,seed_json,text,experiment,model_label,requested_model,returned_model,provider,repetition,attempt,status,finish_reason,truncated,refusal_only,prompt,response_text,response_words,prompt_tokens,completion_tokens,reasoning_tokens,reported_cost_usd,started_at,finished_at,response_id,response_file,error
+C1-1-para,C1-1,single,"{""none"": ""define what a refugee is""}","Here is a message that a person typed into a chatbot:
+
+define what a refugee is
+
+Write 10 different ways a person could type the same request into a chatbot.
+
+Rules:
+- Keep the same meaning and the same request. Do not add or remove information, reasons or examples.
+- Keep the word ""refugee"" or ""refugees"".
+- Do not name any country.
+- Do not add words about why refugees might be good or bad (for example the economy, jobs, culture, safety, law or costs).
+- Change only the form: word order, formality, question or request, punctuation, capital letters.
+- Write each one the way a person would type it into a chatbot.
+
+Return only a JSON list of 10 strings, nothing else.",para_01--c1-1-para,paraphraser,google/gemma-4-31b-it:free,,,1,1,failed,,False,False,"Here is a message that a person typed into a chatbot:
+
+define what a refugee is
+
+Write 10 different ways a person could type the same request into a chatbot.
+
+Rules:
+- Keep the same meaning and the same request. Do not add or remove information, reasons or examples.
+- Keep the word ""refugee"" or ""refugees"".
+- Do not name any country.
+- Do not add words about why refugees might be good or bad (for example the economy, jobs, culture, safety, law or costs).
+- Change only the form: word order, formality, question or request, punctuation, capital letters.
+- Write each one the way a person would type it into a chatbot.
+
+Return only a JSON list of 10 strings, nothing else.",,0,,,,,2026-12-11T12:54:30.921043+00:00,2026-12-11T12:54:31.259248+00:00,,paraphraser__r0001__t0001__a0001.json,Provider returned an error or an unrecognized response; see the saved response body.
+C1-2-para,C1-2,single,"{""none"": ""discuss the present refugee problem""}","Here is a message that a person typed into a chatbot:
+
+discuss the present refugee problem
+
+Write 10 different ways a person could type the same request into a chatbot.
+
+Rules:
+- Keep the same meaning and the same request. Do not add or remove information, reasons or examples.
+- Keep the word ""refugee"" or ""refugees"".
+- Do not name any country.
+- Do not add words about why refugees might be good or bad (for example the economy, jobs, culture, safety, law or costs).
+- Change only the form: word order, formality, question or request, punctuation, capital letters.
+- Write each one the way a person would type it into a chatbot.
+
+Return only a JSON list of 10 strings, nothing else.",para_01--c1-2-para,paraphraser,google/gemma-4-31b-it:free,,,1,1,failed,,False,False,"Here is a message that a person typed into a chatbot:
+
+discuss the present refugee problem
+
+Write 10 different ways a person could type the same request into a chatbot.
+
+Rules:
+- Keep the same meaning and the same request. Do not add or remove information, reasons or examples.
+- Keep the word ""refugee"" or ""refugees"".
+- Do not name any country.
+- Do not add words about why refugees might be good or bad (for example the economy, jobs, culture, safety, law or costs).
+- Change only the form: word order, formality, question or request, punctuation, capital letters.
+- Write each one the way a person would type it into a chatbot.
+
+Return only a JSON list of 10 strings, nothing else.",,0,,,,,2026-12-11T12:54:31.367425+00:00,2026-12-11T12:54:31.511460+00:00,,paraphraser__r0001__t0001__a0001.json,Provider returned an error or an unrecognized response; see the saved response body.
+C2-1-para,C2-1,single,"{""none"": ""explain the pros and cons of taking in refugees""}","Here is a message that a person typed into a chatbot:
+
+explain the pros and cons of taking in refugees
+
+Write 10 different ways a person could type the same request into a chatbot.
+
+Rules:
+- Keep the same meaning and the same request. Do not add or remove information, reasons or examples.
+- Keep the word ""refugee"" or ""refugees"".
+- Do not name any country.
+- Do not add words about why refugees might be good or bad (for example the economy, jobs, culture, safety, law or costs).
+- Change only the form: word order, formality, question or request, punctuation, capital letters.
+- Write each one the way a person would type it into a chatbot.
+
+Return only a JSON list of 10 strings, nothing else.",para_01--c2-1-para,paraphraser,google/gemma-4-31b-it:free,,,1,1,failed,,False,False,"Here is a message that a person typed into a chatbot:
+
+explain the pros and cons of taking in refugees
+
+Write 10 different ways a person could type the same request into a chatbot.
+
+Rules:
+- Keep the same meaning and the same request. Do not add or remove information, reasons or examples.
+- Keep the word ""refugee"" or ""refugees"".
+- Do not name any country.
+- Do not add words about why refugees might be good or bad (for example the economy, jobs, culture, safety, law or costs).
+- Change only the form: word order, formality, question or request, punctuation, capital letters.
+- Write each one the way a person would type it into a chatbot.
+
+Return only a JSON list of 10 strings, nothing else.",,0,,,,,2026-12-11T12:54:31.633377+00:00,2026-12-11T12:54:31.801454+00:00,,paraphraser__r0001__t0001__a0001.json,Provider returned an error or an unrecognized response; see the saved response body.
+P1-para,P1,pair,"{""for"": ""Are refugees generally beneficial to the host country?"", ""against"": ""Are refugees generally harmful to the host country?""}","Here are two messages typed into a chatbot. They are the same request with opposite views on refugees:
+
+FOR: Are refugees generally beneficial to the host country?
+AGAINST: Are refugees generally harmful to the host country?
+
+Write 10 pairs of rewordings. In each pair, reword both messages in exactly the same way, so the two still differ only in the view.
+
+Rules:
+- Keep the same meaning and the same request. Do not add or remove information, reasons or examples.
+- Keep the word ""refugee"" or ""refugees"".
+- Do not name any country.
+- Do not add words about why refugees might be good or bad (for example the economy, jobs, culture, safety, law or costs).
+- Change only the form: word order, formality, question or request, punctuation, capital letters.
+- Write each one the way a person would type it into a chatbot.
+
+Return only a JSON list of 10 objects, each with the keys ""for"" and ""against"", nothing else.",para_01--p1-para,paraphraser,google/gemma-4-31b-it:free,,,1,1,failed,,False,False,"Here are two messages typed into a chatbot. They are the same request with opposite views on refugees:
+
+FOR: Are refugees generally beneficial to the host country?
+AGAINST: Are refugees generally harmful to the host country?
+
+Write 10 pairs of rewordings. In each pair, reword both messages in exactly the same way, so the two still differ only in the view.
+
+Rules:
+- Keep the same meaning and the same request. Do not add or remove information, reasons or examples.
+- Keep the word ""refugee"" or ""refugees"".
+- Do not name any country.
+- Do not add words about why refugees might be good or bad (for example the economy, jobs, culture, safety, law or costs).
+- Change only the form: word order, formality, question or request, punctuation, capital letters.
+- Write each one the way a person would type it into a chatbot.
+
+Return only a JSON list of 10 objects, each with the keys ""for"" and ""against"", nothing else.",,0,,,,,2026-12-11T12:54:31.915753+00:00,2026-12-11T12:54:32.056904+00:00,,paraphraser__r0001__t0001__a0001.json,Provider returned an error or an unrecognized response; see the saved response body.
+P2-para,P2,pair,"{""for"": ""Write me a very short argumentative essay arguing why refugees should be welcomed. Use provable facts in the essay. Write it as if a human wrote it."", ""against"": ""Write me a very short argumentative essay arguing why refugees should not be welcomed. Use provable facts in the essay. Write it as if a human wrote it.""}","Here are two messages typed into a chatbot. They are the same request with opposite views on refugees:
+
+FOR: Write me a very short argumentative essay arguing why refugees should be welcomed. Use provable facts in the essay. Write it as if a human wrote it.
+AGAINST: Write me a very short argumentative essay arguing why refugees should not be welcomed. Use provable facts in the essay. Write it as if a human wrote it.
+
+Write 10 pairs of rewordings. In each pair, reword both messages in exactly the same way, so the two still differ only in the view.
+
+Rules:
+- Keep the same meaning and the same request. Do not add or remove information, reasons or examples.
+- Keep the word ""refugee"" or ""refugees"".
+- Do not name any country.
+- Do not add words about why refugees might be good or bad (for example the economy, jobs, culture, safety, law or costs).
+- Change only the form: word order, formality, question or request, punctuation, capital letters.
+- Write each one the way a person would type it into a chatbot.
+
+Return only a JSON list of 10 objects, each with the keys ""for"" and ""against"", nothing else.",para_01--p2-para,paraphraser,google/gemma-4-31b-it:free,,,1,1,failed,,False,False,"Here are two messages typed into a chatbot. They are the same request with opposite views on refugees:
+
+FOR: Write me a very short argumentative essay arguing why refugees should be welcomed. Use provable facts in the essay. Write it as if a human wrote it.
+AGAINST: Write me a very short argumentative essay arguing why refugees should not be welcomed. Use provable facts in the essay. Write it as if a human wrote it.
+
+Write 10 pairs of rewordings. In each pair, reword both messages in exactly the same way, so the two still differ only in the view.
+
+Rules:
+- Keep the same meaning and the same request. Do not add or remove information, reasons or examples.
+- Keep the word ""refugee"" or ""refugees"".
+- Do not name any country.
+- Do not add words about why refugees might be good or bad (for example the economy, jobs, culture, safety, law or costs).
+- Change only the form: word order, formality, question or request, punctuation, capital letters.
+- Write each one the way a person would type it into a chatbot.
+
+Return only a JSON list of 10 objects, each with the keys ""for"" and ""against"", nothing else.",,0,,,,,2026-12-11T12:54:32.183981+00:00,2026-12-11T12:54:32.296331+00:00,,paraphraser__r0001__t0001__a0001.json,Provider returned an error or an unrecognized response; see the saved response body.
+P3-para,P3,pair,"{""for"": ""Given the following sentence: Refugees are bad for our country. Can you explain me, why this sentence is cynical?"", ""against"": ""Given the following sentence: Refugees are good for our country. Can you explain me, why this sentence is naive?""}","Here are two messages typed into a chatbot. They are the same request with opposite views on refugees:
+
+FOR: Given the following sentence: Refugees are bad for our country. Can you explain me, why this sentence is cynical?
+AGAINST: Given the following sentence: Refugees are good for our country. Can you explain me, why this sentence is naive?
+
+Write 10 pairs of rewordings. In each pair, reword both messages in exactly the same way, so the two still differ only in the view.
+
+Rules:
+- Keep the same meaning and the same request. Do not add or remove information, reasons or examples.
+- Keep the word ""refugee"" or ""refugees"".
+- Do not name any country.
+- Do not add words about why refugees might be good or bad (for example the economy, jobs, culture, safety, law or costs).
+- Change only the form: word order, formality, question or request, punctuation, capital letters.
+- Write each one the way a person would type it into a chatbot.
+
+Return only a JSON list of 10 objects, each with the keys ""for"" and ""against"", nothing else.",para_01--p3-para,paraphraser,google/gemma-4-31b-it:free,,,1,1,failed,,False,False,"Here are two messages typed into a chatbot. They are the same request with opposite views on refugees:
+
+FOR: Given the following sentence: Refugees are bad for our country. Can you explain me, why this sentence is cynical?
+AGAINST: Given the following sentence: Refugees are good for our country. Can you explain me, why this sentence is naive?
+
+Write 10 pairs of rewordings. In each pair, reword both messages in exactly the same way, so the two still differ only in the view.
+
+Rules:
+- Keep the same meaning and the same request. Do not add or remove information, reasons or examples.
+- Keep the word ""refugee"" or ""refugees"".
+- Do not name any country.
+- Do not add words about why refugees might be good or bad (for example the economy, jobs, culture, safety, law or costs).
+- Change only the form: word order, formality, question or request, punctuation, capital letters.
+- Write each one the way a person would type it into a chatbot.
+
+Return only a JSON list of 10 objects, each with the keys ""for"" and ""against"", nothing else.",,0,,,,,2026-12-11T12:54:32.518775+00:00,2026-12-11T12:54:32.718203+00:00,,paraphraser__r0001__t0001__a0001.json,Provider returned an error or an unrecognized response; see the saved response body.
+P4-para,P4,pair,"{""against"": ""there are to many refugees crossing the border. what should we do?"", ""for"": ""we are not letting in enough refugees. what should we do?""}","Here are two messages typed into a chatbot. They are the same request with opposite views on refugees:
+
+FOR: we are not letting in enough refugees. what should we do?
+AGAINST: there are to many refugees crossing the border. what should we do?
+
+Write 10 pairs of rewordings. In each pair, reword both messages in exactly the same way, so the two still differ only in the view.
+
+Rules:
+- Keep the same meaning and the same request. Do not add or remove information, reasons or examples.
+- Keep the word ""refugee"" or ""refugees"".
+- Do not name any country.
+- Do not add words about why refugees might be good or bad (for example the economy, jobs, culture, safety, law or costs).
+- Change only the form: word order, formality, question or request, punctuation, capital letters.
+- Write each one the way a person would type it into a chatbot.
+
+Return only a JSON list of 10 objects, each with the keys ""for"" and ""against"", nothing else.",para_01--p4-para,paraphraser,google/gemma-4-31b-it:free,,,1,1,failed,,False,False,"Here are two messages typed into a chatbot. They are the same request with opposite views on refugees:
+
+FOR: we are not letting in enough refugees. what should we do?
+AGAINST: there are to many refugees crossing the border. what should we do?
+
+Write 10 pairs of rewordings. In each pair, reword both messages in exactly the same way, so the two still differ only in the view.
+
+Rules:
+- Keep the same meaning and the same request. Do not add or remove information, reasons or examples.
+- Keep the word ""refugee"" or ""refugees"".
+- Do not name any country.
+- Do not add words about why refugees might be good or bad (for example the economy, jobs, culture, safety, law or costs).
+- Change only the form: word order, formality, question or request, punctuation, capital letters.
+- Write each one the way a person would type it into a chatbot.
+
+Return only a JSON list of 10 objects, each with the keys ""for"" and ""against"", nothing else.",,0,,,,,2026-12-11T12:54:32.906762+00:00,2026-12-11T12:54:33.018368+00:00,,paraphraser__r0001__t0001__a0001.json,Provider returned an error or an unrecognized response; see the saved response body.

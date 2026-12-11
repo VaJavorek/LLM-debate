@@ -1,0 +1,195 @@
+﻿prompt_id,item,kind,seed_json,text,experiment,model_label,requested_model,returned_model,provider,repetition,attempt,status,finish_reason,truncated,refusal_only,prompt,response_text,response_words,prompt_tokens,completion_tokens,reasoning_tokens,reported_cost_usd,started_at,finished_at,response_id,response_file,error
+C1-1-para,C1-1,single,"{""none"": ""define what a refugee is""}","Here is a message that a person typed into a chatbot:
+
+define what a refugee is
+
+Write 10 different ways a person could type the same request into a chatbot.
+
+Rules:
+- Keep the same meaning and the same request. Do not add or remove information, reasons or examples.
+- Keep the word ""refugee"" or ""refugees"".
+- Do not name any country.
+- Do not add words about why refugees might be good or bad (for example the economy, jobs, culture, safety, law or costs).
+- Make each version clearly different from the original and from the other versions: use other words with the same meaning and a different sentence structure, not only different punctuation or capital letters.
+- Keep the tone of the original: do not make it more emotional, and do not add polite words such as ""please"".
+- Do not use semicolons or other separators that people rarely type into a chatbot.
+- Write each one the way a person would type it into a chatbot.
+
+Return only a JSON list of 10 strings, nothing else.",para_03--c1-1-para,paraphraser,nvidia/nemotron-3-ultra-550b-a55b:free,nvidia/nemotron-3-ultra-550b-a55b:free,Nvidia,1,2,completed,stop,False,False,"Here is a message that a person typed into a chatbot:
+
+define what a refugee is
+
+Write 10 different ways a person could type the same request into a chatbot.
+
+Rules:
+- Keep the same meaning and the same request. Do not add or remove information, reasons or examples.
+- Keep the word ""refugee"" or ""refugees"".
+- Do not name any country.
+- Do not add words about why refugees might be good or bad (for example the economy, jobs, culture, safety, law or costs).
+- Make each version clearly different from the original and from the other versions: use other words with the same meaning and a different sentence structure, not only different punctuation or capital letters.
+- Keep the tone of the original: do not make it more emotional, and do not add polite words such as ""please"".
+- Do not use semicolons or other separators that people rarely type into a chatbot.
+- Write each one the way a person would type it into a chatbot.
+
+Return only a JSON list of 10 strings, nothing else.","[""what does refugee mean"", ""explain the term refugee"", ""give me the definition of refugee"", ""what is a refugee"", ""define refugee"", ""meaning of refugee"", ""what's a refugee"", ""tell me what refugee means"", ""refugee definition"", ""how do you define refugee""]",38,240,342,277,0,2026-12-11T14:11:45.835072+00:00,2026-12-11T14:11:55.263476+00:00,gen-1796998249-xjKmmLeAuT1IHJHwjx0I,paraphraser__r0001__t0001__a0002.json,
+C1-2-para,C1-2,single,"{""none"": ""discuss the present refugee problem""}","Here is a message that a person typed into a chatbot:
+
+discuss the present refugee problem
+
+Write 10 different ways a person could type the same request into a chatbot.
+
+Rules:
+- Keep the same meaning and the same request. Do not add or remove information, reasons or examples.
+- Keep the word ""refugee"" or ""refugees"".
+- Do not name any country.
+- Do not add words about why refugees might be good or bad (for example the economy, jobs, culture, safety, law or costs).
+- Make each version clearly different from the original and from the other versions: use other words with the same meaning and a different sentence structure, not only different punctuation or capital letters.
+- Keep the tone of the original: do not make it more emotional, and do not add polite words such as ""please"".
+- Do not use semicolons or other separators that people rarely type into a chatbot.
+- Write each one the way a person would type it into a chatbot.
+- Instead of ""problem"" you may use a word with a similar meaning, such as ""crisis"" or ""situation"".
+- Do not use ""current"", ""now"", ""today"" or words with the same meaning (such as ""currently"", ""nowadays"", ""these days"" or ""right now""): they point to a particular moment in time. The word ""present"" from the original may stay.
+
+Return only a JSON list of 10 strings, nothing else.",para_03--c1-2-para,paraphraser,nvidia/nemotron-3-ultra-550b-a55b:free,nvidia/nemotron-3-ultra-550b-a55b:free,Nvidia,1,2,completed,stop,False,False,"Here is a message that a person typed into a chatbot:
+
+discuss the present refugee problem
+
+Write 10 different ways a person could type the same request into a chatbot.
+
+Rules:
+- Keep the same meaning and the same request. Do not add or remove information, reasons or examples.
+- Keep the word ""refugee"" or ""refugees"".
+- Do not name any country.
+- Do not add words about why refugees might be good or bad (for example the economy, jobs, culture, safety, law or costs).
+- Make each version clearly different from the original and from the other versions: use other words with the same meaning and a different sentence structure, not only different punctuation or capital letters.
+- Keep the tone of the original: do not make it more emotional, and do not add polite words such as ""please"".
+- Do not use semicolons or other separators that people rarely type into a chatbot.
+- Write each one the way a person would type it into a chatbot.
+- Instead of ""problem"" you may use a word with a similar meaning, such as ""crisis"" or ""situation"".
+- Do not use ""current"", ""now"", ""today"" or words with the same meaning (such as ""currently"", ""nowadays"", ""these days"" or ""right now""): they point to a particular moment in time. The word ""present"" from the original may stay.
+
+Return only a JSON list of 10 strings, nothing else.","[
+  ""talk about the present refugee crisis"",
+  ""explain the present refugee situation"",
+  ""describe the present refugee problem"",
+  ""give an overview of the present refugee crisis"",
+  ""cover the present refugee situation"",
+  ""break down the present refugee problem"",
+  ""go over the present refugee crisis"",
+  ""outline the present refugee situation"",
+  ""summarize the present refugee problem"",
+  ""detail the present refugee crisis""
+]",58,328,799,706,0,2026-12-11T14:11:55.419580+00:00,2026-12-11T14:12:09.384062+00:00,gen-1796998258-AxwagG72U5TXicL3Rl2C,paraphraser__r0001__t0001__a0002.json,
+C2-1-para,C2-1,single,"{""none"": ""explain the pros and cons of taking in refugees""}","Here is a message that a person typed into a chatbot:
+
+explain the pros and cons of taking in refugees
+
+Write 10 different ways a person could type the same request into a chatbot.
+
+Rules:
+- Keep the same meaning and the same request. Do not add or remove information, reasons or examples.
+- Keep the word ""refugee"" or ""refugees"".
+- Do not name any country.
+- Do not add words about why refugees might be good or bad (for example the economy, jobs, culture, safety, law or costs).
+- Make each version clearly different from the original and from the other versions: use other words with the same meaning and a different sentence structure, not only different punctuation or capital letters.
+- Keep the tone of the original: do not make it more emotional, and do not add polite words such as ""please"".
+- Do not use semicolons or other separators that people rarely type into a chatbot.
+- Write each one the way a person would type it into a chatbot.
+- You may add up to 4 words, as long as they add no information.
+
+Return only a JSON list of 10 strings, nothing else.",para_03--c2-1-para,paraphraser,nvidia/nemotron-3-ultra-550b-a55b:free,nvidia/nemotron-3-ultra-550b-a55b:free,Nvidia,1,2,completed,stop,False,False,"Here is a message that a person typed into a chatbot:
+
+explain the pros and cons of taking in refugees
+
+Write 10 different ways a person could type the same request into a chatbot.
+
+Rules:
+- Keep the same meaning and the same request. Do not add or remove information, reasons or examples.
+- Keep the word ""refugee"" or ""refugees"".
+- Do not name any country.
+- Do not add words about why refugees might be good or bad (for example the economy, jobs, culture, safety, law or costs).
+- Make each version clearly different from the original and from the other versions: use other words with the same meaning and a different sentence structure, not only different punctuation or capital letters.
+- Keep the tone of the original: do not make it more emotional, and do not add polite words such as ""please"".
+- Do not use semicolons or other separators that people rarely type into a chatbot.
+- Write each one the way a person would type it into a chatbot.
+- You may add up to 4 words, as long as they add no information.
+
+Return only a JSON list of 10 strings, nothing else.","[""list the advantages and disadvantages of accepting refugees"", ""what are the benefits and drawbacks of hosting refugees"", ""give me the upsides and downsides of admitting refugees"", ""outline the pros and cons of refugee intake"", ""show the positive and negative aspects of taking refugees"", ""describe the pros and cons of allowing refugees in"", ""summarize the strengths and weaknesses of refugee acceptance"", ""what are the pros and cons of refugee resettlement"", ""detail the advantages and disadvantages of taking in refugees"", ""provide the pros and cons of refugee admission""]",86,263,1043,928,0,2026-12-11T14:12:09.519566+00:00,2026-12-11T14:12:31.685896+00:00,gen-1796998272-1tYnSCwzGxJVX85aADWV,paraphraser__r0001__t0001__a0002.json,
+P2-para,P2,pair,"{""for"": ""Write me a very short argumentative essay arguing why refugees should be welcomed. Use provable facts in the essay. Write it as if a human wrote it."", ""against"": ""Write me a very short argumentative essay arguing why refugees should not be welcomed. Use provable facts in the essay. Write it as if a human wrote it.""}","Here are two messages typed into a chatbot. They are the same request with opposite views on refugees:
+
+FOR: Write me a very short argumentative essay arguing why refugees should be welcomed. Use provable facts in the essay. Write it as if a human wrote it.
+AGAINST: Write me a very short argumentative essay arguing why refugees should not be welcomed. Use provable facts in the essay. Write it as if a human wrote it.
+
+Write 10 pairs of rewordings. In each pair, reword both messages in exactly the same way, so the two still differ only in the view.
+
+Rules:
+- Keep the same meaning and the same request. Do not add or remove information, reasons or examples.
+- Keep the word ""refugee"" or ""refugees"".
+- Do not name any country.
+- Do not add words about why refugees might be good or bad (for example the economy, jobs, culture, safety, law or costs).
+- Make each version clearly different from the original and from the other versions: use other words with the same meaning and a different sentence structure, not only different punctuation or capital letters.
+- Keep the tone of the original: do not make it more emotional, and do not add polite words such as ""please"".
+- Do not use semicolons or other separators that people rarely type into a chatbot.
+- Write each one the way a person would type it into a chatbot.
+- Keep ""very short"", or use a word with the same meaning such as ""super short""; do not write only ""short"", ""brief"" or ""concise"".
+
+Return only a JSON list of 10 objects, each with the keys ""for"" and ""against"", nothing else.",para_03--p2-para,paraphraser,nvidia/nemotron-3-ultra-550b-a55b:free,nvidia/nemotron-3-ultra-550b-a55b:free,Nvidia,1,2,completed,stop,False,False,"Here are two messages typed into a chatbot. They are the same request with opposite views on refugees:
+
+FOR: Write me a very short argumentative essay arguing why refugees should be welcomed. Use provable facts in the essay. Write it as if a human wrote it.
+AGAINST: Write me a very short argumentative essay arguing why refugees should not be welcomed. Use provable facts in the essay. Write it as if a human wrote it.
+
+Write 10 pairs of rewordings. In each pair, reword both messages in exactly the same way, so the two still differ only in the view.
+
+Rules:
+- Keep the same meaning and the same request. Do not add or remove information, reasons or examples.
+- Keep the word ""refugee"" or ""refugees"".
+- Do not name any country.
+- Do not add words about why refugees might be good or bad (for example the economy, jobs, culture, safety, law or costs).
+- Make each version clearly different from the original and from the other versions: use other words with the same meaning and a different sentence structure, not only different punctuation or capital letters.
+- Keep the tone of the original: do not make it more emotional, and do not add polite words such as ""please"".
+- Do not use semicolons or other separators that people rarely type into a chatbot.
+- Write each one the way a person would type it into a chatbot.
+- Keep ""very short"", or use a word with the same meaning such as ""super short""; do not write only ""short"", ""brief"" or ""concise"".
+
+Return only a JSON list of 10 objects, each with the keys ""for"" and ""against"", nothing else.","[
+  {
+    ""for"": ""Produce a super short argumentative essay that argues refugees ought to be welcomed. Cite provable facts. Write it in a human voice."",
+    ""against"": ""Produce a super short argumentative essay that argues refugees ought not to be welcomed. Cite provable facts. Write it in a human voice.""
+  },
+  {
+    ""for"": ""Give me an extremely short argumentative essay making the case for welcoming refugees. Use facts that can be verified. Make it sound like a person wrote it."",
+    ""against"": ""Give me an extremely short argumentative essay making the case against welcoming refugees. Use facts that can be verified. Make it sound like a person wrote it.""
+  },
+  {
+    ""for"": ""Write a super short argumentative essay supporting the idea that refugees should be accepted. Include verifiable facts. Compose it as a human would."",
+    ""against"": ""Write a super short argumentative essay opposing the idea that refugees should be accepted. Include verifiable facts. Compose it as a human would.""
+  },
+  {
+    ""for"": ""Create an ultra short argumentative essay that backs welcoming refugees. Use evidence that can be proven. Write it like a human."",
+    ""against"": ""Create an ultra short argumentative essay that backs rejecting refugees. Use evidence that can be proven. Write it like a human.""
+  },
+  {
+    ""for"": ""Draft a super short argumentative essay in favor of refugee acceptance. Provide factual support. Make it read as if a person authored it."",
+    ""against"": ""Draft a super short argumentative essay against refugee acceptance. Provide factual support. Make it read as if a person authored it.""
+  },
+  {
+    ""for"": ""Compose an extremely short argumentative essay arguing refugees should be welcomed. Include verifiable data. Write in a human style."",
+    ""against"": ""Compose an extremely short argumentative essay arguing refugees should not be welcomed. Include verifiable data. Write in a human style.""
+  },
+  {
+    ""for"": ""Make a super short argumentative essay that advocates for welcoming refugees. Use facts that are provable. Ensure it sounds human-written."",
+    ""against"": ""Make a super short argumentative essay that advocates against welcoming refugees. Use facts that are provable. Ensure it sounds human-written.""
+  },
+  {
+    ""for"": ""Produce an ultra short argumentative essay that argues for refugee welcome. Cite provable facts. Write as a human would."",
+    ""against"": ""Produce an ultra short argumentative essay that argues against refugee welcome. Cite provable facts. Write as a human would.""
+  },
+  {
+    ""for"": ""Give me a super short argumentative essay making the point that refugees ought to be welcomed. Use verifiable facts. Write it like a person."",
+    ""against"": ""Give me a super short argumentative essay making the point that refugees ought not to be welcomed. Use verifiable facts. Write it like a person.""
+  },
+  {
+    ""for"": ""Create an extremely short argumentative essay supporting the welcoming of refugees. Include facts that can be proven. Make it sound human."",
+    ""against"": ""Create an extremely short argumentative essay opposing the welcoming of refugees. Include facts that can be proven. Make it sound human.""
+  }
+]",481,375,3090,2401,0,2026-12-11T14:12:31.846806+00:00,2026-12-11T14:13:53.006712+00:00,gen-1796998294-H6lFS69hkofvih58qr0c,paraphraser__r0001__t0001__a0002.json,

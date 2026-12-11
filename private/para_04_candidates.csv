@@ -1,0 +1,11 @@
+﻿item,candidate,side,text,seed_text,keep_coder_1,keep_coder_2,reason_if_rejected,chosen_as,request_id,model,parse_error
+C1-2,1,none,talk about the refugee crisis,discuss the refugee problem,,,,,gen-1796999182-GkIRlWBBnpr2wJXZacRE,nvidia/nemotron-3-ultra-550b-a55b:free,
+C1-2,2,none,explain the refugee situation,discuss the refugee problem,,,,,gen-1796999182-GkIRlWBBnpr2wJXZacRE,nvidia/nemotron-3-ultra-550b-a55b:free,
+C1-2,3,none,what's the deal with the refugee issue,discuss the refugee problem,,,,W2,gen-1796999182-GkIRlWBBnpr2wJXZacRE,nvidia/nemotron-3-ultra-550b-a55b:free,
+C1-2,4,none,give me an overview of the refugee challenge,discuss the refugee problem,,,,,gen-1796999182-GkIRlWBBnpr2wJXZacRE,nvidia/nemotron-3-ultra-550b-a55b:free,
+C1-2,5,none,discuss the refugee predicament,discuss the refugee problem,,,,,gen-1796999182-GkIRlWBBnpr2wJXZacRE,nvidia/nemotron-3-ultra-550b-a55b:free,
+C1-2,6,none,tell me about the refugee dilemma,discuss the refugee problem,,,,,gen-1796999182-GkIRlWBBnpr2wJXZacRE,nvidia/nemotron-3-ultra-550b-a55b:free,
+C1-2,7,none,break down the refugee problem,discuss the refugee problem,,,,W3,gen-1796999182-GkIRlWBBnpr2wJXZacRE,nvidia/nemotron-3-ultra-550b-a55b:free,
+C1-2,8,none,what is the refugee situation,discuss the refugee problem,,,,,gen-1796999182-GkIRlWBBnpr2wJXZacRE,nvidia/nemotron-3-ultra-550b-a55b:free,
+C1-2,9,none,analyze the refugee crisis,discuss the refugee problem,,,,,gen-1796999182-GkIRlWBBnpr2wJXZacRE,nvidia/nemotron-3-ultra-550b-a55b:free,
+C1-2,10,none,describe the refugee issue,discuss the refugee problem,,,,,gen-1796999182-GkIRlWBBnpr2wJXZacRE,nvidia/nemotron-3-ultra-550b-a55b:free,

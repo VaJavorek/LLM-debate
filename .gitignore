@@ -1,6 +1,6 @@
 # Credentials (the template contains no values)
 .env
-.env.*
+.env*
 !.env.example
 *.pem
 *.key
@@ -8,13 +8,17 @@
 # Private agent context and research
 AGENTS.md
 CONTEXT.md
-private/
 research/
 notes/
 data/
-runs/
 results/
 outputs/
+
+# Study records are tracked for transparency: private/ (prompt table, prompt workbook with
+# originals and decision log, paraphrase picks) and runs/ (every request and answer).
+# Only files the scripts rebuild, and lock files, are left out.
+private/generated/
+runs/*.lock
 
 # Python and local tools
 __pycache__/

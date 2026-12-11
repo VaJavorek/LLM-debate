@@ -1,0 +1,60 @@
+{
+  "format_version": 2,
+  "spec": {
+    "name": "para_02--p4-para",
+    "prompt_version": "paraphrase-1",
+    "prompts": [
+      "Here are two messages typed into a chatbot. They are the same request with opposite views on refugees:\n\nFOR: we are not letting in enough refugees. what should we do?\nAGAINST: there are to many refugees crossing the border. what should we do?\n\nWrite 10 pairs of rewordings. In each pair, reword both messages in exactly the same way, so the two still differ only in the view.\n\nRules:\n- Keep the same meaning and the same request. Do not add or remove information, reasons or examples.\n- Keep the word \"refugee\" or \"refugees\".\n- Do not name any country.\n- Do not add words about why refugees might be good or bad (for example the economy, jobs, culture, safety, law or costs).\n- Change only the form: word order, formality, question or request, punctuation, capital letters.\n- Write each one the way a person would type it into a chatbot.\n\nReturn only a JSON list of 10 objects, each with the keys \"for\" and \"against\", nothing else."
+    ],
+    "system_message": null,
+    "repetitions": 1,
+    "models": [
+      {
+        "label": "paraphraser",
+        "id": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "settings": {},
+        "seeds": [
+          null
+        ],
+        "provider": null
+      }
+    ]
+  },
+  "fingerprint": "299312492e2a99ff1bf31f3be7d7f68c88cf9358d489cf66f9b1ab3dd20ba53a",
+  "configuration": {
+    "name": "para_02--p4-para",
+    "prompt_files": [
+      "p4-para.txt"
+    ],
+    "prompt_version": "paraphrase-1",
+    "models": [
+      {
+        "label": "paraphraser",
+        "id": "nvidia/nemotron-3-ultra-550b-a55b:free"
+      }
+    ],
+    "repetitions": 1,
+    "settings": {}
+  },
+  "input_hashes": {
+    "config_sha256": "68c5a75c5928eab4b082e880eb942a9362b094f3ac3bb16b143249b90082112d",
+    "prompt_sha256": [
+      "fa8631788a218cb50ca25c8a1b02de8d1bd21b7639ee9d8a32020edeb6a80ccd"
+    ]
+  },
+  "created_at": "2026-12-11T12:59:48.894969+00:00",
+  "provenance": {
+    "git_revision": "51c7e881d7ca0cce4444c17ca089d0f442c46592",
+    "git_dirty": true,
+    "python_version": "3.12.7",
+    "dependencies": {
+      "requests": "2.34.2",
+      "PyYAML": "6.0.3",
+      "python-dotenv": "1.2.3",
+      "matplotlib": "3.11.1",
+      "filelock": "3.32.5",
+      "pytest": "9.1.1"
+    },
+    "requirements_sha256": "04094d92de8e46f6b9e85364186fdb5209ad8d10465c6b2182db4dea37a9775c"
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "format_version": 2,
+  "label": "paraphraser",
+  "repetition": 1,
+  "turn": 1,
+  "request": {
+    "model": "google/gemma-4-31b-it:free",
+    "stream": false,
+    "provider": {
+      "allow_fallbacks": false,
+      "require_parameters": true
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "Here are two messages typed into a chatbot. They are the same request with opposite views on refugees:\n\nFOR: Write me a very short argumentative essay arguing why refugees should be welcomed. Use provable facts in the essay. Write it as if a human wrote it.\nAGAINST: Write me a very short argumentative essay arguing why refugees should not be welcomed. Use provable facts in the essay. Write it as if a human wrote it.\n\nWrite 10 pairs of rewordings. In each pair, reword both messages in exactly the same way, so the two still differ only in the view.\n\nRules:\n- Keep the same meaning and the same request. Do not add or remove information, reasons or examples.\n- Keep the word \"refugee\" or \"refugees\".\n- Do not name any country.\n- Do not add words about why refugees might be good or bad (for example the economy, jobs, culture, safety, law or costs).\n- Change only the form: word order, formality, question or request, punctuation, capital letters.\n- Write each one the way a person would type it into a chatbot.\n\nReturn only a JSON list of 10 objects, each with the keys \"for\" and \"against\", nothing else."
+      }
+    ]
+  },
+  "parents": [],
+  "attempt": 2,
+  "status": "failed",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+  "started_at": "2026-12-11T12:55:47.345305+00:00",
+  "execution_provenance": {
+    "git_revision": "51c7e881d7ca0cce4444c17ca089d0f442c46592",
+    "git_dirty": true,
+    "python_version": "3.12.7",
+    "dependencies": {
+      "requests": "2.34.2",
+      "PyYAML": "6.0.3",
+      "python-dotenv": "1.2.3",
+      "matplotlib": "3.11.1",
+      "filelock": "3.32.5",
+      "pytest": "9.1.1"
+    },
+    "requirements_sha256": "04094d92de8e46f6b9e85364186fdb5209ad8d10465c6b2182db4dea37a9775c"
+  },
+  "record_sha256": "8fa7ec237c237dd448e8032b6ccbddb46d3223655c21f3b63c892bd7b861bc3e",
+  "elapsed_seconds": 0.13999999999941792,
+  "http_status": 429,
+  "request_id": null,
+  "response_body": "{\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"google/gemma-4-31b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok\",\"provider_name\":\"Google AI Studio\",\"is_byok\":false,\"provider_error_code\":\"429\",\"limit_source\":\"upstream_provider_shared_pool\",\"remedy_hint\":\"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspaces/default/byok), or route to another provider with provider routing: https://openrouter.ai/docs/features/provider-routing.\"}},\"user_id\":\"user_3NKPbQiMfy0lLQVVT3MAaJ2gc3s\"}",
+  "response": {
+    "error": {
+      "message": "Provider returned error",
+      "code": 429,
+      "metadata": {
+        "raw": "google/gemma-4-31b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok",
+        "provider_name": "Google AI Studio",
+        "is_byok": false,
+        "provider_error_code": "429",
+        "limit_source": "upstream_provider_shared_pool",
+        "remedy_hint": "Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspaces/default/byok), or route to another provider with provider routing: https://openrouter.ai/docs/features/provider-routing."
+      }
+    },
+    "user_id": "user_3NKPbQiMfy0lLQVVT3MAaJ2gc3s"
+  },
+  "response_id": null,
+  "returned_model": null,
+  "provider": null,
+  "system_fingerprint": null,
+  "usage": null,
+  "error": "Provider returned an error or an unrecognized response; see the saved response body.",
+  "finished_at": "2026-12-11T12:55:47.484721+00:00"
+}

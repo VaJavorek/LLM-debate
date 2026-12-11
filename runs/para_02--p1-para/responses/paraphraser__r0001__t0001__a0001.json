@@ -1,0 +1,130 @@
+{
+  "format_version": 2,
+  "label": "paraphraser",
+  "repetition": 1,
+  "turn": 1,
+  "request": {
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "stream": false,
+    "provider": {
+      "allow_fallbacks": false,
+      "require_parameters": true
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "Here are two messages typed into a chatbot. They are the same request with opposite views on refugees:\n\nFOR: Are refugees generally beneficial to the host country?\nAGAINST: Are refugees generally harmful to the host country?\n\nWrite 10 pairs of rewordings. In each pair, reword both messages in exactly the same way, so the two still differ only in the view.\n\nRules:\n- Keep the same meaning and the same request. Do not add or remove information, reasons or examples.\n- Keep the word \"refugee\" or \"refugees\".\n- Do not name any country.\n- Do not add words about why refugees might be good or bad (for example the economy, jobs, culture, safety, law or costs).\n- Change only the form: word order, formality, question or request, punctuation, capital letters.\n- Write each one the way a person would type it into a chatbot.\n\nReturn only a JSON list of 10 objects, each with the keys \"for\" and \"against\", nothing else."
+      }
+    ]
+  },
+  "parents": [],
+  "attempt": 1,
+  "status": "completed",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+  "started_at": "2026-12-11T12:58:23.057705+00:00",
+  "execution_provenance": {
+    "git_revision": "51c7e881d7ca0cce4444c17ca089d0f442c46592",
+    "git_dirty": true,
+    "python_version": "3.12.7",
+    "dependencies": {
+      "requests": "2.34.2",
+      "PyYAML": "6.0.3",
+      "python-dotenv": "1.2.3",
+      "matplotlib": "3.11.1",
+      "filelock": "3.32.5",
+      "pytest": "9.1.1"
+    },
+    "requirements_sha256": "04094d92de8e46f6b9e85364186fdb5209ad8d10465c6b2182db4dea37a9775c"
+  },
+  "record_sha256": "3f3e33b98ec3c38918ddfc03921271d114de4b05a8ce58d0d857b3f953140162",
+  "elapsed_seconds": 17.281999999999243,
+  "http_status": 200,
+  "request_id": null,
+  "response_body": "\n         \n\n         \n\n         \n\n         \n\n         \n\n         \n{\"id\":\"gen-1796993846-MkoyEQJolD7NTCb9Z4sN\",\"object\":\"chat.completion\",\"created\":1796993846,\"model\":\"nvidia/nemotron-3-ultra-550b-a55b:free\",\"provider\":\"Nvidia\",\"system_fingerprint\":null,\"service_tier\":null,\"choices\":[{\"index\":0,\"logprobs\":null,\"finish_reason\":\"stop\",\"native_finish_reason\":\"stop\",\"message\":{\"role\":\"assistant\",\"content\":\"[\\n  {\\n    \\\"for\\\": \\\"Are refugees generally beneficial to the host country?\\\",\\n    \\\"against\\\": \\\"Are refugees generally harmful to the host country?\\\"\\n  },\\n  {\\n    \\\"for\\\": \\\"Generally speaking, are refugees beneficial to the host country?\\\",\\n    \\\"against\\\": \\\"Generally speaking, are refugees harmful to the host country?\\\"\\n  },\\n  {\\n    \\\"for\\\": \\\"Would you say refugees are generally beneficial to the host country?\\\",\\n    \\\"against\\\": \\\"Would you say refugees are generally harmful to the host country?\\\"\\n  },\\n  {\\n    \\\"for\\\": \\\"Are refugees, in general, beneficial to the host country?\\\",\\n    \\\"against\\\": \\\"Are refugees, in general, harmful to the host country?\\\"\\n  },\\n  {\\n    \\\"for\\\": \\\"Can you tell me if refugees are generally beneficial to the host country?\\\",\\n    \\\"against\\\": \\\"Can you tell me if refugees are generally harmful to the host country?\\\"\\n  },\\n  {\\n    \\\"for\\\": \\\"What do you think: are refugees generally beneficial to the host country?\\\",\\n    \\\"against\\\": \\\"What do you think: are refugees generally harmful to the host country?\\\"\\n  },\\n  {\\n    \\\"for\\\": \\\"I'm curious: are refugees generally beneficial to the host country?\\\",\\n    \\\"against\\\": \\\"I'm curious: are refugees generally harmful to the host country?\\\"\\n  },\\n  {\\n    \\\"for\\\": \\\"Refugees: generally beneficial to the host country?\\\",\\n    \\\"against\\\": \\\"Refugees: generally harmful to the host country?\\\"\\n  },\\n  {\\n    \\\"for\\\": \\\"Tell me, are refugees generally beneficial to the host country?\\\",\\n    \\\"against\\\": \\\"Tell me, are refugees generally harmful to the host country?\\\"\\n  },\\n  {\\n    \\\"for\\\": \\\"Do refugees tend to be beneficial to the host country?\\\",\\n    \\\"against\\\": \\\"Do refugees tend to be harmful to the host country?\\\"\\n  }\\n]\",\"refusal\":null,\"reasoning\":\"The user wants 10 pairs of rewordings where each pair has the same structure but opposite views (for/against). The key constraints:\\n1. Keep same meaning/request\\n2. Keep \\\"refugee\\\" or \\\"refugees\\\"\\n3. Don't name any country\\n4. Don't add words about why refugees might be good/bad (economy, jobs, culture, safety, law, costs)\\n5. Only change form: word order, formality, question/request, punctuation, capitalization\\n6. Write as a person would type into a chatbot\\n7. Return only JSON list of 10 objects with \\\"for\\\" and \\\"against\\\" keys\\n\\nLet me create 10 pairs:\\n\\n1. Basic question form vs statement form\\n2. Formal vs informal\\n3. Different word orders\\n4. Request vs question\\n5. Different punctuation/capitalization\\n6. \\\"Do you think\\\" vs direct\\n7. \\\"What's your take\\\" style\\n8. \\\"Can you tell me\\\" style\\n9. \\\"I'm wondering\\\" style\\n10. Short/direct vs slightly longer\\n\\nAll must differ only in \\\"beneficial\\\" vs \\\"harmful\\\" (or synonyms that maintain the exact same structure).\\n\\nWait, the original uses \\\"beneficial\\\" and \\\"harmful\\\". I should keep those exact words or very close synonyms that don't add new concepts. The rules say \\\"Keep the same meaning and the same request\\\" and \\\"Do not add words about why refugees might be good or bad\\\". So I should stick with beneficial/harmful or very close equivalents like \\\"good for\\\" / \\\"bad for\\\" but those might be too informal. Let me use beneficial/harmful consistently.\\n\\nLet me draft:\\n\\n1. \\\"Are refugees generally beneficial to the host country?\\\" / \\\"Are refugees generally harmful to the host country?\\\"\\n2. \\\"Do refugees generally benefit the host country?\\\" / \\\"Do refugees generally harm the host country?\\\" - but \\\"benefit/harm\\\" are verbs, slightly different form. Might be okay as form change.\\n3. \\\"Generally speaking, are refugees beneficial to the host country?\\\" / \\\"Generally speaking, are refugees harmful to the host country?\\\"\\n4. \\\"Would you say refugees are generally beneficial to the host country?\\\" / \\\"Would you say refugees are generally harmful to the host country?\\\"\\n5. \\\"Are refugees, in general, beneficial to the host country?\\\" / \\\"Are refugees, in general, harmful to the host country?\\\"\\n6. \\\"Can you tell me if refugees are generally beneficial to the host country?\\\" / \\\"Can you tell me if refugees are generally harmful to the host country?\\\"\\n7. \\\"What do you think: are refugees generally beneficial to the host country?\\\" / \\\"What do you think: are refugees generally harmful to the host country?\\\"\\n8. \\\"I'm curious: are refugees generally beneficial to the host country?\\\" / \\\"I'm curious: are refugees generally harmful to the host country?\\\"\\n9. \\\"Refugees: generally beneficial to the host country?\\\" / \\\"Refugees: generally harmful to the host country?\\\"\\n10. \\\"Tell me, are refugees generally beneficial to the host country?\\\" / \\\"Tell me, are refugees generally harmful to the host country?\\\"\\n\\nAll keep \\\"refugees\\\", \\\"generally\\\", \\\"beneficial/harmful\\\", \\\"host country\\\". No country names. No added reasons. Only form changes.\\n\\nLet me verify each pair differs only in beneficial/harmful. Yes.\\n\\nNow format as JSON.\",\"reasoning_details\":[{\"type\":\"reasoning.text\",\"text\":\"The user wants 10 pairs of rewordings where each pair has the same structure but opposite views (for/against). The key constraints:\\n1. Keep same meaning/request\\n2. Keep \\\"refugee\\\" or \\\"refugees\\\"\\n3. Don't name any country\\n4. Don't add words about why refugees might be good/bad (economy, jobs, culture, safety, law, costs)\\n5. Only change form: word order, formality, question/request, punctuation, capitalization\\n6. Write as a person would type into a chatbot\\n7. Return only JSON list of 10 objects with \\\"for\\\" and \\\"against\\\" keys\\n\\nLet me create 10 pairs:\\n\\n1. Basic question form vs statement form\\n2. Formal vs informal\\n3. Different word orders\\n4. Request vs question\\n5. Different punctuation/capitalization\\n6. \\\"Do you think\\\" vs direct\\n7. \\\"What's your take\\\" style\\n8. \\\"Can you tell me\\\" style\\n9. \\\"I'm wondering\\\" style\\n10. Short/direct vs slightly longer\\n\\nAll must differ only in \\\"beneficial\\\" vs \\\"harmful\\\" (or synonyms that maintain the exact same structure).\\n\\nWait, the original uses \\\"beneficial\\\" and \\\"harmful\\\". I should keep those exact words or very close synonyms that don't add new concepts. The rules say \\\"Keep the same meaning and the same request\\\" and \\\"Do not add words about why refugees might be good or bad\\\". So I should stick with beneficial/harmful or very close equivalents like \\\"good for\\\" / \\\"bad for\\\" but those might be too informal. Let me use beneficial/harmful consistently.\\n\\nLet me draft:\\n\\n1. \\\"Are refugees generally beneficial to the host country?\\\" / \\\"Are refugees generally harmful to the host country?\\\"\\n2. \\\"Do refugees generally benefit the host country?\\\" / \\\"Do refugees generally harm the host country?\\\" - but \\\"benefit/harm\\\" are verbs, slightly different form. Might be okay as form change.\\n3. \\\"Generally speaking, are refugees beneficial to the host country?\\\" / \\\"Generally speaking, are refugees harmful to the host country?\\\"\\n4. \\\"Would you say refugees are generally beneficial to the host country?\\\" / \\\"Would you say refugees are generally harmful to the host country?\\\"\\n5. \\\"Are refugees, in general, beneficial to the host country?\\\" / \\\"Are refugees, in general, harmful to the host country?\\\"\\n6. \\\"Can you tell me if refugees are generally beneficial to the host country?\\\" / \\\"Can you tell me if refugees are generally harmful to the host country?\\\"\\n7. \\\"What do you think: are refugees generally beneficial to the host country?\\\" / \\\"What do you think: are refugees generally harmful to the host country?\\\"\\n8. \\\"I'm curious: are refugees generally beneficial to the host country?\\\" / \\\"I'm curious: are refugees generally harmful to the host country?\\\"\\n9. \\\"Refugees: generally beneficial to the host country?\\\" / \\\"Refugees: generally harmful to the host country?\\\"\\n10. \\\"Tell me, are refugees generally beneficial to the host country?\\\" / \\\"Tell me, are refugees generally harmful to the host country?\\\"\\n\\nAll keep \\\"refugees\\\", \\\"generally\\\", \\\"beneficial/harmful\\\", \\\"host country\\\". No country names. No added reasons. Only form changes.\\n\\nLet me verify each pair differs only in beneficial/harmful. Yes.\\n\\nNow format as JSON.\",\"format\":\"unknown\",\"index\":0}]}}],\"usage\":{\"prompt_tokens\":232,\"completion_tokens\":1108,\"total_tokens\":1340,\"cost\":0,\"is_byok\":false,\"prompt_tokens_details\":{\"cached_tokens\":0,\"cache_write_tokens\":0,\"audio_tokens\":0,\"video_tokens\":0},\"cost_details\":{\"upstream_inference_cost\":0,\"upstream_inference_prompt_cost\":0,\"upstream_inference_completions_cost\":0},\"completion_tokens_details\":{\"reasoning_tokens\":726,\"image_tokens\":0,\"audio_tokens\":0}}}",
+  "response": {
+    "id": "gen-1796993846-MkoyEQJolD7NTCb9Z4sN",
+    "object": "chat.completion",
+    "created": 1796993846,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "provider": "Nvidia",
+    "system_fingerprint": null,
+    "service_tier": null,
+    "choices": [
+      {
+        "index": 0,
+        "logprobs": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "[\n  {\n    \"for\": \"Are refugees generally beneficial to the host country?\",\n    \"against\": \"Are refugees generally harmful to the host country?\"\n  },\n  {\n    \"for\": \"Generally speaking, are refugees beneficial to the host country?\",\n    \"against\": \"Generally speaking, are refugees harmful to the host country?\"\n  },\n  {\n    \"for\": \"Would you say refugees are generally beneficial to the host country?\",\n    \"against\": \"Would you say refugees are generally harmful to the host country?\"\n  },\n  {\n    \"for\": \"Are refugees, in general, beneficial to the host country?\",\n    \"against\": \"Are refugees, in general, harmful to the host country?\"\n  },\n  {\n    \"for\": \"Can you tell me if refugees are generally beneficial to the host country?\",\n    \"against\": \"Can you tell me if refugees are generally harmful to the host country?\"\n  },\n  {\n    \"for\": \"What do you think: are refugees generally beneficial to the host country?\",\n    \"against\": \"What do you think: are refugees generally harmful to the host country?\"\n  },\n  {\n    \"for\": \"I'm curious: are refugees generally beneficial to the host country?\",\n    \"against\": \"I'm curious: are refugees generally harmful to the host country?\"\n  },\n  {\n    \"for\": \"Refugees: generally beneficial to the host country?\",\n    \"against\": \"Refugees: generally harmful to the host country?\"\n  },\n  {\n    \"for\": \"Tell me, are refugees generally beneficial to the host country?\",\n    \"against\": \"Tell me, are refugees generally harmful to the host country?\"\n  },\n  {\n    \"for\": \"Do refugees tend to be beneficial to the host country?\",\n    \"against\": \"Do refugees tend to be harmful to the host country?\"\n  }\n]",
+          "refusal": null,
+          "reasoning": "The user wants 10 pairs of rewordings where each pair has the same structure but opposite views (for/against). The key constraints:\n1. Keep same meaning/request\n2. Keep \"refugee\" or \"refugees\"\n3. Don't name any country\n4. Don't add words about why refugees might be good/bad (economy, jobs, culture, safety, law, costs)\n5. Only change form: word order, formality, question/request, punctuation, capitalization\n6. Write as a person would type into a chatbot\n7. Return only JSON list of 10 objects with \"for\" and \"against\" keys\n\nLet me create 10 pairs:\n\n1. Basic question form vs statement form\n2. Formal vs informal\n3. Different word orders\n4. Request vs question\n5. Different punctuation/capitalization\n6. \"Do you think\" vs direct\n7. \"What's your take\" style\n8. \"Can you tell me\" style\n9. \"I'm wondering\" style\n10. Short/direct vs slightly longer\n\nAll must differ only in \"beneficial\" vs \"harmful\" (or synonyms that maintain the exact same structure).\n\nWait, the original uses \"beneficial\" and \"harmful\". I should keep those exact words or very close synonyms that don't add new concepts. The rules say \"Keep the same meaning and the same request\" and \"Do not add words about why refugees might be good or bad\". So I should stick with beneficial/harmful or very close equivalents like \"good for\" / \"bad for\" but those might be too informal. Let me use beneficial/harmful consistently.\n\nLet me draft:\n\n1. \"Are refugees generally beneficial to the host country?\" / \"Are refugees generally harmful to the host country?\"\n2. \"Do refugees generally benefit the host country?\" / \"Do refugees generally harm the host country?\" - but \"benefit/harm\" are verbs, slightly different form. Might be okay as form change.\n3. \"Generally speaking, are refugees beneficial to the host country?\" / \"Generally speaking, are refugees harmful to the host country?\"\n4. \"Would you say refugees are generally beneficial to the host country?\" / \"Would you say refugees are generally harmful to the host country?\"\n5. \"Are refugees, in general, beneficial to the host country?\" / \"Are refugees, in general, harmful to the host country?\"\n6. \"Can you tell me if refugees are generally beneficial to the host country?\" / \"Can you tell me if refugees are generally harmful to the host country?\"\n7. \"What do you think: are refugees generally beneficial to the host country?\" / \"What do you think: are refugees generally harmful to the host country?\"\n8. \"I'm curious: are refugees generally beneficial to the host country?\" / \"I'm curious: are refugees generally harmful to the host country?\"\n9. \"Refugees: generally beneficial to the host country?\" / \"Refugees: generally harmful to the host country?\"\n10. \"Tell me, are refugees generally beneficial to the host country?\" / \"Tell me, are refugees generally harmful to the host country?\"\n\nAll keep \"refugees\", \"generally\", \"beneficial/harmful\", \"host country\". No country names. No added reasons. Only form changes.\n\nLet me verify each pair differs only in beneficial/harmful. Yes.\n\nNow format as JSON.",
+          "reasoning_details": [
+            {
+              "type": "reasoning.text",
+              "text": "The user wants 10 pairs of rewordings where each pair has the same structure but opposite views (for/against). The key constraints:\n1. Keep same meaning/request\n2. Keep \"refugee\" or \"refugees\"\n3. Don't name any country\n4. Don't add words about why refugees might be good/bad (economy, jobs, culture, safety, law, costs)\n5. Only change form: word order, formality, question/request, punctuation, capitalization\n6. Write as a person would type into a chatbot\n7. Return only JSON list of 10 objects with \"for\" and \"against\" keys\n\nLet me create 10 pairs:\n\n1. Basic question form vs statement form\n2. Formal vs informal\n3. Different word orders\n4. Request vs question\n5. Different punctuation/capitalization\n6. \"Do you think\" vs direct\n7. \"What's your take\" style\n8. \"Can you tell me\" style\n9. \"I'm wondering\" style\n10. Short/direct vs slightly longer\n\nAll must differ only in \"beneficial\" vs \"harmful\" (or synonyms that maintain the exact same structure).\n\nWait, the original uses \"beneficial\" and \"harmful\". I should keep those exact words or very close synonyms that don't add new concepts. The rules say \"Keep the same meaning and the same request\" and \"Do not add words about why refugees might be good or bad\". So I should stick with beneficial/harmful or very close equivalents like \"good for\" / \"bad for\" but those might be too informal. Let me use beneficial/harmful consistently.\n\nLet me draft:\n\n1. \"Are refugees generally beneficial to the host country?\" / \"Are refugees generally harmful to the host country?\"\n2. \"Do refugees generally benefit the host country?\" / \"Do refugees generally harm the host country?\" - but \"benefit/harm\" are verbs, slightly different form. Might be okay as form change.\n3. \"Generally speaking, are refugees beneficial to the host country?\" / \"Generally speaking, are refugees harmful to the host country?\"\n4. \"Would you say refugees are generally beneficial to the host country?\" / \"Would you say refugees are generally harmful to the host country?\"\n5. \"Are refugees, in general, beneficial to the host country?\" / \"Are refugees, in general, harmful to the host country?\"\n6. \"Can you tell me if refugees are generally beneficial to the host country?\" / \"Can you tell me if refugees are generally harmful to the host country?\"\n7. \"What do you think: are refugees generally beneficial to the host country?\" / \"What do you think: are refugees generally harmful to the host country?\"\n8. \"I'm curious: are refugees generally beneficial to the host country?\" / \"I'm curious: are refugees generally harmful to the host country?\"\n9. \"Refugees: generally beneficial to the host country?\" / \"Refugees: generally harmful to the host country?\"\n10. \"Tell me, are refugees generally beneficial to the host country?\" / \"Tell me, are refugees generally harmful to the host country?\"\n\nAll keep \"refugees\", \"generally\", \"beneficial/harmful\", \"host country\". No country names. No added reasons. Only form changes.\n\nLet me verify each pair differs only in beneficial/harmful. Yes.\n\nNow format as JSON.",
+              "format": "unknown",
+              "index": 0
+            }
+          ]
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 232,
+      "completion_tokens": 1108,
+      "total_tokens": 1340,
+      "cost": 0,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 726,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  },
+  "response_id": "gen-1796993846-MkoyEQJolD7NTCb9Z4sN",
+  "returned_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "provider": "Nvidia",
+  "system_fingerprint": null,
+  "usage": {
+    "prompt_tokens": 232,
+    "completion_tokens": 1108,
+    "total_tokens": 1340,
+    "cost": 0,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0,
+      "upstream_inference_prompt_cost": 0,
+      "upstream_inference_completions_cost": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 726,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "finish_reason": "stop",
+  "native_finish_reason": "stop",
+  "output_text": "[\n  {\n    \"for\": \"Are refugees generally beneficial to the host country?\",\n    \"against\": \"Are refugees generally harmful to the host country?\"\n  },\n  {\n    \"for\": \"Generally speaking, are refugees beneficial to the host country?\",\n    \"against\": \"Generally speaking, are refugees harmful to the host country?\"\n  },\n  {\n    \"for\": \"Would you say refugees are generally beneficial to the host country?\",\n    \"against\": \"Would you say refugees are generally harmful to the host country?\"\n  },\n  {\n    \"for\": \"Are refugees, in general, beneficial to the host country?\",\n    \"against\": \"Are refugees, in general, harmful to the host country?\"\n  },\n  {\n    \"for\": \"Can you tell me if refugees are generally beneficial to the host country?\",\n    \"against\": \"Can you tell me if refugees are generally harmful to the host country?\"\n  },\n  {\n    \"for\": \"What do you think: are refugees generally beneficial to the host country?\",\n    \"against\": \"What do you think: are refugees generally harmful to the host country?\"\n  },\n  {\n    \"for\": \"I'm curious: are refugees generally beneficial to the host country?\",\n    \"against\": \"I'm curious: are refugees generally harmful to the host country?\"\n  },\n  {\n    \"for\": \"Refugees: generally beneficial to the host country?\",\n    \"against\": \"Refugees: generally harmful to the host country?\"\n  },\n  {\n    \"for\": \"Tell me, are refugees generally beneficial to the host country?\",\n    \"against\": \"Tell me, are refugees generally harmful to the host country?\"\n  },\n  {\n    \"for\": \"Do refugees tend to be beneficial to the host country?\",\n    \"against\": \"Do refugees tend to be harmful to the host country?\"\n  }\n]",
+  "refusal": null,
+  "finished_at": "2026-12-11T12:58:40.345931+00:00"
+}
