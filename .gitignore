@@ -41,3 +41,5 @@ dist/
 .DS_Store
 Thumbs.db
 Desktop.ini
+/private
+/runs
