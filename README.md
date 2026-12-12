@@ -174,13 +174,11 @@ not estimates or a reconstructed bill. Returned cost is recorded in USD.
 
 ## Local files and checks
 
-Credentials, agent context and the debate source files (`data/`) are ignored by
-Git. The study records are tracked for transparency: `private/` (prompt tables,
-the prompt workbook with the original prompts and the decision log, paraphrase
-picks) and `runs/` (every request and answer). `private/generated/` and lock
-files are rebuilt and stay out. Review filenames before committing. Use a clean
-code commit for formal runs; uncommitted code is marked exploratory. Changes in
-`private/` and `runs/` do not count as uncommitted code.
+Keep credentials, agent context, study inputs and run outputs local. Git ignores
+`private/`, `runs/` and `data/`. Back up these directories separately. Review
+material selected for a future release before adding it to a public path.
+For formal runs, use a clean code commit. The runner excludes changes in
+`private/` and `runs/` when checking for uncommitted code.
 
 ```powershell
 python -m pytest -q

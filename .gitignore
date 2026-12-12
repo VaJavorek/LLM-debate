@@ -14,11 +14,8 @@ data/
 results/
 outputs/
 
-# Study records are tracked for transparency: private/ (prompt table, prompt workbook with
-# originals and decision log, paraphrase picks) and runs/ (every request and answer).
-# Only files the scripts rebuild, and lock files, are left out.
-private/generated/
-runs/*.lock
+/private/
+/runs/
 
 # Python and local tools
 __pycache__/
@@ -41,5 +38,3 @@ dist/
 .DS_Store
 Thumbs.db
 Desktop.ini
-/private
-/runs

@@ -288,9 +288,9 @@ def test_private_paths_are_ignored_and_public_entrypoints_are_not():
     private_paths = ["AGENTS.md", "CONTEXT.md", ".env", ".env.local", ".envcd", "private/generated/main_01/p1.yaml",
                      "research/notes.md", "notes/draft.md", "data/source.txt", "runs/main_01--p1.lock",
                      "results/table.csv", "outputs/report.md", ".venv/pyvenv.cfg"]
-    # The study records (prompt tables, decisions, raw model logs) are tracked for transparency.
-    public_paths = [".env.example", "generate.py", "summarize.py", "README.md", "requirements.txt", "tests/test_workflow.py",
-                    "private/prompts.csv", "private/experiment.yaml", "runs/pilot_01/experiment.json"]
+    private_paths.extend(["private/prompts.csv", "private/experiment.yaml", "runs/pilot_01/experiment.json"])
+    public_paths = [".env.example", "generate.py", "summarize.py", "README.md", "requirements.txt", "tests/test_workflow.py"]
+    assert not subprocess.check_output(["git", "ls-files", "--", "private/", "runs/"], cwd=root)
     result = subprocess.run(["git", "check-ignore", "--no-index", "-z", "--stdin"], cwd=root,
                             input=("\0".join(private_paths + public_paths) + "\0").encode(), capture_output=True)
     assert result.returncode == 0

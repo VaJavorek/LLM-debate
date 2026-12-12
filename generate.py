@@ -431,8 +431,7 @@ def provenance():
 
     Record the Git revision, whether the working tree has changes, Python and
     package versions, and the requirements-file hash. Unavailable facts are None.
-    The study records in private/ and runs/ are tracked by Git but are data, not
-    code, so changes there do not count as uncommitted code.
+    The code check excludes local study inputs in private/ and outputs in runs/.
     The runner captures this again for each invocation, including resumed runs.
     """
     def git(*args):

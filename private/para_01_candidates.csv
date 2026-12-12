@@ -1,8 +1,0 @@
-﻿item,candidate,side,text,seed_text,keep_coder_1,keep_coder_2,reason_if_rejected,chosen_as,request_id,model,parse_error
-C1-1,,,,,,,,,,,call failed
-C1-2,,,,,,,,,,,call failed
-C2-1,,,,,,,,,,,call failed
-P1,,,,,,,,,,,call failed
-P2,,,,,,,,,,,call failed
-P3,,,,,,,,,,,call failed
-P4,,,,,,,,,,,call failed
