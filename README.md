@@ -196,3 +196,23 @@ python -m pytest -q
 Tests use invented inputs and mocked HTTP responses; no credentials or private
 files are needed. Annotation and research analysis will be added separately once
 their inputs are agreed.
+
+
+## Segment a completed export
+
+Run `python segment.py runs/example__export` after exporting a complete batch.
+For an independent second batch, pass `--offset N` where N is the number of
+response IDs already assigned. Use `--headings private/headings.txt` for
+additional exact heading lines. The default shuffle seed is 2027.
+
+The command rebuilds three UTF-8 CSVs in the export folder. Keep annotations
+in a separate copy. The unit IDs are independent of export.py sample IDs.
+
+- `units_blind.csv` contains ordered text spans within shuffled responses.
+- `units_context.csv` retains excluded headings, separators and table headers.
+- `units_key.csv` maps anonymous IDs to the original records. Keep it private.
+
+Start and end are zero-based character offsets in the original response, with
+end excluded. The splitter keeps multi-sentence bullets intact and joins
+lists that complete a sentence. Review flags identify provisional choices,
+including table rows and closing offers. Check them before coding.
