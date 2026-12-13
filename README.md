@@ -139,6 +139,15 @@ sent. Copy `batch.example.yaml` to `private/batch.yaml` and fill in the models.
 | `python paraphrase.py make private/prompts.csv --model MODEL_ID --run` | Sends the requests through `batch.py` (batch `para_01`, logged like any run) and writes `private/para_01_candidates.csv`: one line per candidate and side, with columns for two coders and `chosen_as`. | Yes |
 | `python paraphrase.py apply private/para_01_candidates.csv private/prompts.csv` | Adds the candidates marked W2 and W3 after their W1 row, with their origin; both sides of a pair must use the same candidate. The old table is kept as `prompts.before_paraphrases.csv`. | No |
 
+If a model's original route failed, a completed single-model batch on another
+provider can fill that model's slots. Use the same prompt table and generation
+settings. For example, save `{"batch":"alternate","model_label":"beta","provider":"Example"}`
+as `runs/main_01.link.json`. Export verifies the linked settings and accepts
+only failed or unattempted original slots. The combined CSV and coding files
+retain the source experiment for each response. The original batch preview
+still shows its own attempts. Paid batch execution is disabled for the linked
+parent to avoid duplicate calls.
+
 Saving, resuming, retries and the no-automatic-retry rule are those of
 `generate.py`; a changed table under the same batch name is refused. Use a new
 batch name for a new version of the prompts.
