@@ -63,6 +63,39 @@ def response_text(record):
 
 
 def collect(manifest):
+    """Include a linked replacement route, preserving the original row order."""
+    rows = collect_source(manifest)
+    link = ROOT / "runs" / f"{manifest['name']}.link.json"
+    if not link.exists():
+        return rows
+    config = json.loads(link.read_text(encoding="utf-8"))
+    label = config["model_label"]
+    other = read_manifest(generate.safe_name(config["batch"], "linked batch"))
+    if (manifest["table_sha256"] != other["table_sha256"]
+            or [e["row"] for e in manifest["rows"]] != [e["row"] for e in other["rows"]]):
+        raise ValueError("Linked batch has a different prompt table.")
+    for original, replacement in zip(manifest["rows"], other["rows"]):
+        source, target = [generate.read_snapshot(ROOT / "runs" / entry["experiment"])["spec"]
+                          for entry in (original, replacement)]
+        models = [dict(model, provider=config["provider"]) for model in source["models"]
+                  if model["label"] == label]
+        if len(models) != 1 or target != dict(source, name=replacement["experiment"], models=models):
+            raise ValueError("Linked experiment must change only the selected model's provider.")
+    def identity(row):
+        return row[manifest["id_column"]], row["model_label"], row["repetition"]
+
+    replacements = collect_source(other)
+    by_key = {identity(r): r for r in replacements}
+    slots = [r for r in rows if r["model_label"] == label]
+    if (not slots or len(slots) != len(by_key) or len(by_key) != len(replacements)
+            or set(by_key) != {identity(r) for r in slots}
+            or any(r["status"] not in ("failed", "remaining") for r in slots)
+            or any(r["status"] != "completed" for r in replacements)):
+        raise ValueError("Linked calls must fill exactly the failed or unattempted slots.")
+    return [by_key.get(identity(r), r) for r in rows]
+
+
+def collect_source(manifest):
     """Return one dictionary per planned call, prompt-table columns first."""
     rows = []
     for entry in manifest["rows"]:

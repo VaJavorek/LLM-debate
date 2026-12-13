@@ -207,6 +207,8 @@ def main(argv=None):
         if not args.run:
             print("\nPREVIEW ONLY: no requests sent and nothing written under runs/.")
             return 0
+        if (ROOT / "runs" / f"{batch['name']}.link.json").exists():
+            raise ValueError("This batch has a linked export. Refusing to duplicate linked calls.")
         retries = {}
         for target in args.retry:
             row_id, _, rest = target.partition(":")

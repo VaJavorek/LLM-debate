@@ -281,3 +281,37 @@ def test_study_records_do_not_count_as_uncommitted_code(tmp_path, monkeypatch):
 
     (tmp_path / "code.py").write_text("x = 2\n")
     assert generate.provenance()["git_dirty"] is True
+
+
+def test_linked_provider_export(batch_file, monkeypatch):
+    path, config, root = batch_file
+    write_table(path.parent / "prompts.csv", ROWS[:1])
+    rejected = response()
+    rejected.status_code = 404
+    rejected.text = '{"error":{"message":"No route"}}'
+    monkeypatch.setattr(requests, "post", lambda url, **kw:
+                        rejected if kw["json"]["model"] == "invented/beta" else response())
+    assert batch.main([str(path), "--run"]) == 1
+    mock_post(monkeypatch)
+    config["name"] = "alternate"
+    config["models"] = [dict(config["models"][1], provider="Example")]
+    path.write_text(yaml.safe_dump(config), encoding="utf-8")
+    assert batch.main([str(path), "--run"]) == 0
+    link = root / "runs" / "main_01.link.json"
+    settings = {"batch": "alternate", "model_label": "beta", "provider": "Example"}
+    link.write_text(json.dumps(settings))
+    assert export.main(["main_01", "--coding-seed", "42"]) == 0
+    output = root / "runs" / "main_01__export"
+    rows = read_csv(output / "responses.csv")
+    assert len(rows) == len(read_csv(output / "coding_blind.csv")) == 4
+    assert all(r["status"] == "completed" for r in rows)
+    assert [r["experiment"].split("--")[0] for r in rows] == ["main_01"] * 2 + ["alternate"] * 2
+    link.write_text(json.dumps(dict(settings, provider="Other")))
+    assert export.main(["main_01"]) == 2
+    assert read_csv(output / "responses.csv") == rows
+    link.write_text(json.dumps(settings))
+    config["name"] = "main_01"
+    path.write_text(yaml.safe_dump(config), encoding="utf-8")
+    assert batch.main([str(path), "--run"]) == 2
+    with pytest.raises(ValueError, match="slots"):
+        export.collect(dict(export.read_manifest("alternate"), name="main_01"))
