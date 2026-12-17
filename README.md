@@ -216,3 +216,74 @@ Start and end are zero-based character offsets in the original response, with
 end excluded. The splitter keeps multi-sentence bullets intact and joins
 lists that complete a sentence. Review flags identify provisional choices,
 including table rows and closing offers. Check them before coding.
+
+## Optional coding model selection
+
+Run `python selection.py` for an offline count. Supply
+`private/selection/tuning.json` and one UTF-8 system prompt per variant
+(e.g. `A.txt`). Use simple alphanumeric names for variants and model aliases.
+Each model entry gives the OpenRouter ID, endpoint tag, reported provider
+name, precision, and maximum input and output prices in USD per million
+tokens. For example, an invented configuration looks like this.
+
+```json
+{
+  "models": {"demo": ["example/model", "host/tag", "Host", "fp8", 1, 2]},
+  "variants": ["A"],
+  "settings": {"temperature": 0, "max_tokens": 256},
+  "units": [{"id": "u1", "user": "The sky is clear."}],
+  "reference": {"u1": ["WEATHER"]},
+  "frames": ["WEATHER", "NONE"],
+  "narratives": ["SPECIFIC", "GENERAL"],
+  "margin": 0.01
+}
+```
+
+Only system prompts and user text go into messages. Ask for a JSON object
+with a list of `frames` or the sole code `NONE`, plus a `narrative` code
+(null for NONE). Include all evaluated codes in `frames`.
+
+`python selection.py --run --max-usd 3.50` incurs charges. The budget
+check estimates pending costs. Use `--limit N` to submit at most N new
+requests. The runner freezes inputs under ignored `runs/selection/` and
+resumes unattempted requests only. Inspect unresolved responses manually.
+For confirmed HTTP rejections only, use `--run --retry demo_A_0000`.
+Never delete a prior attempt to force a retry.
+
+`python score_selection.py` checks coverage and writes private scores
+and predictions to `runs/selection/scores.json`. Frame micro-F1 includes
+NONE. Macro-F1 averages reference-supported labels. Narrative inconsistencies
+are counted separately. Within the specified absolute margin of the highest
+micro-F1, prefer lower total model cost across the balanced variants, then
+the shorter system prompt in characters. No held-out evaluation runs here.
+
+## Checking the selected coder
+
+After tuning, place test.json, llm.json and stability.json in the ignored
+private/check directory. Each file contains units in the tuning format,
+a groups mapping from unit ID to source, and a reference mapping from ID
+to codes. Use an empty reference mapping for stability. Repeated units
+must preserve both IDs and text. Only the unit text and selected system
+prompt are sent as messages.
+
+- Run `python coding_check.py` to validate the selection and preview counts offline.
+- `python coding_check.py --run --max-usd 2.90` incurs charges. It processes
+  the held-out split, generated units, then repeated units, with one shared
+  budget. Keep the same budget when resuming. Unresolved attempts stop the run.
+  For confirmed HTTP rejections, specify e.g.
+  `--run --stage test --retry demo_A_0000`, then resume normally.
+  The generated-text stage also permits explicitly named retries for empty
+  length-limited replies, up to three attempts total. Prior costs are retained.
+- `python score_check.py` reads the three verified snapshots offline and
+  rebuilds summary.csv, frames.csv and units.csv in ignored runs/check.
+  This directory also holds the frozen plan, requests, raw responses and
+  usage. Keep it private.
+
+The test comparison uses held-out reference coding. The generated-text
+comparison measures agreement with existing coding. Stability compares the
+repeat with the first prediction. Exact agreement requires identical sets.
+The supplementary micro-F1 removes NONE from the label list while retaining
+all units. Group scores merge the first two characters of each substantive
+code. When examples include lines prefixed with "Sentence before: " and
+targets end with "Code only the marked unit: " followed by text, a sensitivity
+row excludes exact target matches to those context lines.
